@@ -1,0 +1,98 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "decimal inequalities",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "tab_order": "$1$ & $12$ & $1$ & -- & -- & -- & -- \\\\\n$7$ & $6$ & $2$ & $1$ & $1$ & $6.676\\cdot10^{-5}$ & $1.242$ \\\\\n$9$ & $4$ & $3$ & $4$ & $11$ & $2.162\\cdot10^{-17}$ & $1.284$ \\\\\n$10$ & $3$ & $4$ & $3$ & $7$ & $4.512\\cdot10^{-13}$ & $1.286$ \\\\\n$11$ & $2$ & $6$ & $2$ & $3$ & $6.368\\cdot10^{-9}$ & $1.294$ \\\\\n$8$ & $5$ & $5$ & $2$ & $-1$ & $2.038\\cdot10^{-9}$ & $1.242$ \\\\",
+    "tab_size": "$10$ & $97.265$ & $2.112$ & $-0.04206$ & $1.265$ \\\\\n$30$ & $373.456$ & $1.830$ & $-0.01077$ & $1.193$ \\\\\n$100$ & $1527.369$ & $1.658$ & $-0.00262$ & $1.151$ \\\\\n$300$ & $5332.874$ & $1.558$ & $-0.00075$ & $1.127$ \\\\\n$1000$ & $20466.610$ & $1.481$ & $-0.00020$ & $1.108$ \\\\\n$3000$ & $68662.711$ & $1.429$ & $-0.00006$ & $1.096$ \\\\"
+  },
+  "values": {
+    "figure_threshold": {
+      "auxiliary": false,
+      "key": "figure_threshold",
+      "note": "",
+      "ratio": null,
+      "raw": "39.220054968871978626493342731642587649379930888516",
+      "tex": "39.22005",
+      "word": null
+    },
+    "fold_brackets": {
+      "auxiliary": false,
+      "key": "fold_brackets",
+      "note": "",
+      "ratio": null,
+      "raw": "112",
+      "tex": "112",
+      "word": "one hundred twelve"
+    },
+    "fold_pairs": {
+      "auxiliary": false,
+      "key": "fold_pairs",
+      "note": "",
+      "ratio": null,
+      "raw": "536",
+      "tex": "536",
+      "word": "five hundred thirty-six"
+    },
+    "labels": {
+      "auxiliary": false,
+      "key": "labels",
+      "note": "",
+      "ratio": null,
+      "raw": "6856",
+      "tex": "6856",
+      "word": "six thousand eight hundred fifty-six"
+    },
+    "order_first": {
+      "auxiliary": false,
+      "key": "order_first",
+      "note": "",
+      "ratio": null,
+      "raw": "135.153957692108010278317316415190829580844823772064980534269780052647219472982132238175082",
+      "tex": "135.153958",
+      "word": null
+    },
+    "pairs": {
+      "auxiliary": false,
+      "key": "pairs",
+      "note": "",
+      "ratio": null,
+      "raw": "58457",
+      "tex": "58{,}457",
+      "word": "fifty-eight thousand four hundred fifty-seven"
+    },
+    "quarter_threshold": {
+      "auxiliary": false,
+      "key": "quarter_threshold",
+      "note": "",
+      "ratio": null,
+      "raw": "28.706825262520341378095634690149519766047954143127",
+      "tex": "28.7068",
+      "word": null
+    },
+    "window_high": {
+      "auxiliary": false,
+      "key": "window_high",
+      "note": "",
+      "ratio": null,
+      "raw": "15.0",
+      "tex": "15.00",
+      "word": null
+    },
+    "window_low": {
+      "auxiliary": false,
+      "key": "window_low",
+      "note": "",
+      "ratio": null,
+      "raw": "14.06",
+      "tex": "14.06",
+      "word": null
+    }
+  }
+}
