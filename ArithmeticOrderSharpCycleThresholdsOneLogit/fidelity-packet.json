@@ -1,0 +1,784 @@
+{
+  "definitions": [
+    {
+      "equations": [
+        {
+          "name": "LogisticCycles.Captures.eq_1",
+          "statement": "∀ (q η p : ℝ), LogisticCycles.Captures q η p = ∀ᵐ (z : ℝ), z ∈ LogisticCycles.basin q η p"
+        }
+      ],
+      "kind": "def",
+      "name": "LogisticCycles.Captures",
+      "type": "ℝ → ℝ → ℝ → Prop",
+      "value": "fun (q η p : ℝ) => ∀ᵐ (z : ℝ), z ∈ LogisticCycles.basin q η p"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "six_le",
+              "type": "6 ≤ h"
+            },
+            {
+              "binder": "explicit",
+              "name": "band_le",
+              "type": "|LogisticCycles.band N h| ≤ 1 / 50"
+            },
+            {
+              "binder": "explicit",
+              "name": "first",
+              "type": "z - LogisticCycles.turn (↑N * h) ∈ Set.Icc (-1 / 4) (9 / 20)",
+              "type_typed": "z - LogisticCycles.turn ((↑N : ℝ) * h) ∈ Set.Icc (-1 / 4) (9 / 20)"
+            },
+            {
+              "binder": "explicit",
+              "name": "second",
+              "type": "-(LogisticCycles.gd (↑a / ↑N) (↑N * h))^[N - r] z - LogisticCycles.turn (↑N * h) ∈ Set.Icc (-1 / 4) (9 / 20)",
+              "type_typed": "-(LogisticCycles.gd ((↑a : ℝ) / (↑N : ℝ)) ((↑N : ℝ) * h))^[N - r] z - LogisticCycles.turn ((↑N : ℝ) * h) ∈ Set.Icc (-1 / 4) (9 / 20)"
+            },
+            {
+              "binder": "explicit",
+              "name": "returns",
+              "type": "(LogisticCycles.gd (↑a / ↑N) (↑N * h))^[N] z = z",
+              "type_typed": "(LogisticCycles.gd ((↑a : ℝ) / (↑N : ℝ)) ((↑N : ℝ) * h))^[N] z = z"
+            },
+            {
+              "binder": "explicit",
+              "name": "slope",
+              "type": "deriv (LogisticCycles.gd (↑a / ↑N) (↑N * h))^[N] z = 1",
+              "type_typed": "deriv (LogisticCycles.gd ((↑a : ℝ) / (↑N : ℝ)) ((↑N : ℝ) * h))^[N] z = 1"
+            }
+          ],
+          "name": "LogisticCycles.IsFold.mk",
+          "type": "∀ {a N r : ℕ} {h z : ℝ},\n  6 ≤ h →\n    |LogisticCycles.band N h| ≤ 1 / 50 →\n      z - LogisticCycles.turn (↑N * h) ∈ Set.Icc (-1 / 4) (9 / 20) →\n        -(LogisticCycles.gd (↑a / ↑N) (↑N * h))^[N - r] z - LogisticCycles.turn (↑N * h) ∈ Set.Icc (-1 / 4) (9 / 20) →\n          (LogisticCycles.gd (↑a / ↑N) (↑N * h))^[N] z = z →\n            deriv (LogisticCycles.gd (↑a / ↑N) (↑N * h))^[N] z = 1 → LogisticCycles.IsFold a N r h z"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "six_le",
+          "projection": "LogisticCycles.IsFold.six_le",
+          "type": "6 ≤ h"
+        },
+        {
+          "binder": "explicit",
+          "name": "band_le",
+          "projection": "LogisticCycles.IsFold.band_le",
+          "type": "|LogisticCycles.band N h| ≤ 1 / 50"
+        },
+        {
+          "binder": "explicit",
+          "name": "first",
+          "projection": "LogisticCycles.IsFold.first",
+          "type": "z - LogisticCycles.turn (↑N * h) ∈ Set.Icc (-1 / 4) (9 / 20)",
+          "type_typed": "z - LogisticCycles.turn ((↑N : ℝ) * h) ∈ Set.Icc (-1 / 4) (9 / 20)"
+        },
+        {
+          "binder": "explicit",
+          "name": "second",
+          "projection": "LogisticCycles.IsFold.second",
+          "type": "-(LogisticCycles.gd (↑a / ↑N) (↑N * h))^[N - r] z - LogisticCycles.turn (↑N * h) ∈ Set.Icc (-1 / 4) (9 / 20)",
+          "type_typed": "-(LogisticCycles.gd ((↑a : ℝ) / (↑N : ℝ)) ((↑N : ℝ) * h))^[N - r] z - LogisticCycles.turn ((↑N : ℝ) * h) ∈ Set.Icc (-1 / 4) (9 / 20)"
+        },
+        {
+          "binder": "explicit",
+          "name": "returns",
+          "projection": "LogisticCycles.IsFold.returns",
+          "type": "(LogisticCycles.gd (↑a / ↑N) (↑N * h))^[N] z = z",
+          "type_typed": "(LogisticCycles.gd ((↑a : ℝ) / (↑N : ℝ)) ((↑N : ℝ) * h))^[N] z = z"
+        },
+        {
+          "binder": "explicit",
+          "name": "slope",
+          "projection": "LogisticCycles.IsFold.slope",
+          "type": "deriv (LogisticCycles.gd (↑a / ↑N) (↑N * h))^[N] z = 1",
+          "type_typed": "deriv (LogisticCycles.gd ((↑a : ℝ) / (↑N : ℝ)) ((↑N : ℝ) * h))^[N] z = 1"
+        }
+      ],
+      "kind": "structure",
+      "name": "LogisticCycles.IsFold",
+      "type": "ℕ → ℕ → ℕ → ℝ → ℝ → Prop"
+    },
+    {
+      "kind": "def",
+      "name": "LogisticCycles.IsLower",
+      "type": "ℕ → ℕ → Prop",
+      "value": "fun (a N : ℕ) => 3 ≤ LogisticCycles.low a N ∧ ∃ (r : ℕ), LogisticCycles.IsRep a N r ∧ 3 * r < N"
+    },
+    {
+      "kind": "def",
+      "name": "LogisticCycles.IsPair",
+      "type": "ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Prop",
+      "value": "fun (a a' r r' N p M : ℕ) =>\n  LogisticCycles.IsRep a N r ∧ LogisticCycles.IsRep a' N r' ∧ r < r' ∧ LogisticCycles.Simplest r r' N p M"
+    },
+    {
+      "kind": "def",
+      "name": "LogisticCycles.IsRep",
+      "type": "ℕ → ℕ → ℕ → Prop",
+      "value": "fun (a N r : ℕ) => LogisticCycles.Red a N ∧ a * r ≡ 1 [MOD N] ∧ 0 < r ∧ 2 * r < N"
+    },
+    {
+      "kind": "def",
+      "name": "LogisticCycles.IsUpper",
+      "type": "ℕ → ℕ → Prop",
+      "value": "fun (a N : ℕ) => 3 ≤ LogisticCycles.low a N ∧ ∃ (r : ℕ), LogisticCycles.IsRep a N r ∧ N < 3 * r"
+    },
+    {
+      "kind": "def",
+      "name": "LogisticCycles.Locked",
+      "type": "ℝ → ℝ → ℕ → Prop",
+      "value": "fun (q η : ℝ) (N : ℕ) => ∃ (p : ℝ), Function.minimalPeriod (LogisticCycles.gd q η) p = N ∧ LogisticCycles.Captures q η p"
+    },
+    {
+      "kind": "def",
+      "name": "LogisticCycles.Red",
+      "type": "ℕ → ℕ → Prop",
+      "value": "fun (a N : ℕ) => 2 ≤ N ∧ 1 ≤ a ∧ a < N ∧ a.Coprime N"
+    },
+    {
+      "kind": "def",
+      "name": "LogisticCycles.SignCount",
+      "type": "ℝ → ℝ → ℝ → ℕ → ℕ → Prop",
+      "value": "fun (q η p : ℝ) (a N : ℕ) =>\n  (LogisticCycles.orbit q η p ∩ Set.Ioi 0).ncard = a ∧ (LogisticCycles.orbit q η p ∩ Set.Iio 0).ncard = N - a"
+    },
+    {
+      "kind": "def",
+      "name": "LogisticCycles.Simplest",
+      "type": "ℕ → ℕ → ℕ → ℕ → ℕ → Prop",
+      "value": "fun (r r' N p M : ℕ) =>\n  0 < M ∧\n    p.Coprime M ∧ r * M < p * N ∧ p * N < r' * M ∧ ∀ (p' M' : ℕ), 0 < M' → r * M' < p' * N → p' * N < r' * M' → M ≤ M'"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "LogisticCycles.band.eq_1",
+          "statement": "∀ (N : ℕ) (h : ℝ), LogisticCycles.band N h = h - 2 * LogisticCycles.turn ((↑N : ℝ) * h) - LogisticCycles.tail ((↑N : ℝ) * h) (LogisticCycles.turn ((↑N : ℝ) * h))"
+        }
+      ],
+      "kind": "def",
+      "name": "LogisticCycles.band",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (N : ℕ) (h : ℝ) =>\n  h - 2 * LogisticCycles.turn (↑N * h) - LogisticCycles.tail (↑N * h) (LogisticCycles.turn (↑N * h))",
+      "value_typed": "fun (N : ℕ) (h : ℝ) =>\n  h - 2 * LogisticCycles.turn ((↑N : ℝ) * h) - LogisticCycles.tail ((↑N : ℝ) * h) (LogisticCycles.turn ((↑N : ℝ) * h))"
+    },
+    {
+      "kind": "def",
+      "name": "LogisticCycles.basin",
+      "type": "ℝ → ℝ → ℝ → Set ℝ",
+      "value": "fun (q η p : ℝ) =>\n  {z : ℝ |\n    Filter.Tendsto (fun (n : ℕ) => Metric.infDist ((LogisticCycles.gd q η)^[n] z) (LogisticCycles.orbit q η p))\n      Filter.atTop (nhds 0)}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "LogisticCycles.coefK",
+      "type": "ℕ → ℕ → ℕ → ℕ → ℕ → ℤ",
+      "value": "fun (a a' N p M : ℕ) => if LogisticCycles.cutoff a a' N M = M - 1 then ↑M - 2 * ↑p else 0",
+      "value_typed": "fun (a a' N p M : ℕ) => if LogisticCycles.cutoff a a' N M = M - 1 then (↑M : ℤ) - 2 * (↑p : ℤ) else 0"
+    },
+    {
+      "kind": "def",
+      "name": "LogisticCycles.coefL",
+      "type": "ℕ → ℕ → ℕ → ℕ → ℤ",
+      "value": "fun (a a' N M : ℕ) =>\n  (if LogisticCycles.cutoff a a' N M = LogisticCycles.low a N then 1 else 0) -\n    if LogisticCycles.cutoff a a' N M = LogisticCycles.low a' N then 1 else 0"
+    },
+    {
+      "kind": "def",
+      "name": "LogisticCycles.cutoff",
+      "type": "ℕ → ℕ → ℕ → ℕ → ℕ",
+      "value": "fun (a a' N M : ℕ) => min (M - 1) (min (LogisticCycles.low a N) (LogisticCycles.low a' N))"
+    },
+    {
+      "kind": "def",
+      "name": "LogisticCycles.displacement",
+      "type": "ℝ → ℕ → ℝ → ℝ → ℝ",
+      "value": "fun (q : ℝ) (N : ℕ) (z η : ℝ) => (LogisticCycles.gd q η)^[N] z - z"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "LogisticCycles.factorA",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (N : ℕ) (h : ℝ) =>\n  LogisticCycles.factorB N h * Real.exp (-LogisticCycles.tail (↑N * h) (LogisticCycles.turn (↑N * h)))",
+      "value_typed": "fun (N : ℕ) (h : ℝ) =>\n  LogisticCycles.factorB N h * Real.exp (-LogisticCycles.tail ((↑N : ℝ) * h) (LogisticCycles.turn ((↑N : ℝ) * h)))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "LogisticCycles.factorB",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (N : ℕ) (h : ℝ) => ↑N * h * Real.exp (-LogisticCycles.turn (↑N * h))",
+      "value_typed": "fun (N : ℕ) (h : ℝ) => (↑N : ℝ) * h * Real.exp (-LogisticCycles.turn ((↑N : ℝ) * h))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "LogisticCycles.factorW",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (N : ℕ) (h : ℝ) => 1 - LogisticCycles.tail (↑N * h) (LogisticCycles.turn (↑N * h)) / h",
+      "value_typed": "fun (N : ℕ) (h : ℝ) => 1 - LogisticCycles.tail ((↑N : ℝ) * h) (LogisticCycles.turn ((↑N : ℝ) * h)) / h"
+    },
+    {
+      "kind": "def",
+      "name": "LogisticCycles.gd",
+      "type": "ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (q η z : ℝ) => z + η * (q - LogisticCycles.sig z)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "LogisticCycles.goodSet",
+      "type": "ℕ → ℕ → Set ℝ",
+      "value": "fun (a N : ℕ) => {b : ℝ | 0 < b ∧ ∀ (η : ℝ), b < η → LogisticCycles.Locked (↑a / ↑N) η N}",
+      "value_typed": "fun (a N : ℕ) => {b : ℝ | 0 < b ∧ ∀ (η : ℝ), b < η → LogisticCycles.Locked ((↑a : ℝ) / (↑N : ℝ)) η N}"
+    },
+    {
+      "kind": "def",
+      "name": "LogisticCycles.innerFlag",
+      "type": "ℕ → ℕ → ℝ",
+      "value": "fun (a N : ℕ) => if a = 1 ∨ a = N - 1 then 0 else 1"
+    },
+    {
+      "kind": "def",
+      "name": "LogisticCycles.kappa",
+      "type": "ℕ → ℕ → ℕ → ℕ → ℕ → ℤ",
+      "value": "fun (a a' N p M : ℕ) => 4 * LogisticCycles.coefK a a' N p M + LogisticCycles.coefL a a' N M"
+    },
+    {
+      "kind": "def",
+      "name": "LogisticCycles.low",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (a N : ℕ) => min a (N - a)"
+    },
+    {
+      "kind": "def",
+      "name": "LogisticCycles.multiplier",
+      "type": "ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (q η p : ℝ) => deriv (LogisticCycles.gd q η)^[Function.minimalPeriod (LogisticCycles.gd q η) p] p"
+    },
+    {
+      "kind": "def",
+      "name": "LogisticCycles.orbit",
+      "type": "ℝ → ℝ → ℝ → Set ℝ",
+      "value": "fun (q η p : ℝ) => Set.range fun (k : ℕ) => (LogisticCycles.gd q η)^[k] p"
+    },
+    {
+      "kind": "def",
+      "name": "LogisticCycles.sig",
+      "type": "ℝ → ℝ",
+      "value": "fun (z : ℝ) => (1 + Real.exp (-z))⁻¹"
+    },
+    {
+      "kind": "def",
+      "name": "LogisticCycles.tail",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (η x : ℝ) => η / (1 + Real.exp x)"
+    },
+    {
+      "kind": "def",
+      "name": "LogisticCycles.threshold",
+      "type": "ℕ → ℕ → ℝ",
+      "value": "fun (a N : ℕ) => sInf (LogisticCycles.goodSet a N)"
+    },
+    {
+      "equations": [
+        {
+          "name": "LogisticCycles.turn.eq_1",
+          "statement": "∀ (η : ℝ), LogisticCycles.turn η = Real.arcosh (η / 4 - 1)"
+        }
+      ],
+      "kind": "def",
+      "name": "LogisticCycles.turn",
+      "type": "ℝ → ℝ",
+      "value": "fun (η : ℝ) => Real.arcosh (η / 4 - 1)"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "LogisticCycles.IsFold.mk",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LogisticCycles.IsFold.mk",
+      "details": [
+        "deriv"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "LogisticCycles.IsFold.mk",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LogisticCycles.IsFold.rec",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LogisticCycles.IsFold.rec",
+      "details": [
+        "deriv"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "LogisticCycles.IsFold.rec",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LogisticCycles.SignCount",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "LogisticCycles.SignCount",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LogisticCycles.coefK",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LogisticCycles.complete_ordering",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LogisticCycles.cutoff",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LogisticCycles.distinct_thresholds",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "LogisticCycles.extreme_gap_limit",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "LogisticCycles.extreme_gap_limit",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LogisticCycles.extreme_numerators",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LogisticCycles.factorW",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LogisticCycles.failure_below_threshold",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LogisticCycles.full_measure_cycle",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LogisticCycles.gap_expansion",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LogisticCycles.gap_limit",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LogisticCycles.gap_ratio",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LogisticCycles.goodSet",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LogisticCycles.innerFlag",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LogisticCycles.label_denominator_cycle_law",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LogisticCycles.label_denominator_cycle_law",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "LogisticCycles.low",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LogisticCycles.lower_and_upper_side",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "LogisticCycles.multiplier",
+      "details": [
+        "deriv"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "LogisticCycles.numerator_two",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "LogisticCycles.numerator_two",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LogisticCycles.representative_unique",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LogisticCycles.saddle_node_at_threshold",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LogisticCycles.saddle_node_at_threshold",
+      "details": [
+        "deriv"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "LogisticCycles.sig",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LogisticCycles.tail",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LogisticCycles.threshold",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "LogisticCycles.threshold_reflection",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LogisticCycles.turn",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LogisticCycles.two_point_threshold",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LogisticCycles.uniform_asymptotics",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LogisticCycles.uniform_asymptotics",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "LogisticCycles.basin_iff_phase",
+      "statement": "∀ (q η p z : ℝ), 0 < Function.minimalPeriod (LogisticCycles.gd q η) p → (z ∈ LogisticCycles.basin q η p ↔ ∃ (j : ℕ), Filter.Tendsto (fun (n : ℕ) => (LogisticCycles.gd q η)^[n] z - (LogisticCycles.gd q η)^[n + j] p) Filter.atTop (nhds 0))",
+      "statement_sha256": "67df64d38538614760e525b7200ca5b338e865231d7f716abf0fb57345d0587b"
+    },
+    {
+      "name": "LogisticCycles.complete_ordering",
+      "statement": "∀ (a a' r r' N p M : ℕ), LogisticCycles.IsPair a a' r r' N p M → LogisticCycles.kappa a a' N p M ≠ 0 ∧ SignType.sign (LogisticCycles.threshold a' N - LogisticCycles.threshold a N) = SignType.sign (LogisticCycles.kappa a a' N p M) ∧ (LogisticCycles.threshold a' N < LogisticCycles.threshold a N ↔ LogisticCycles.low a' N < min (M - 1) (LogisticCycles.low a N)) ∧ (LogisticCycles.low a' N < min (M - 1) (LogisticCycles.low a N) → a' = N - LogisticCycles.low a' N)",
+      "statement_sha256": "df4e63bfa0a92774e929eb2dfabfd5cdf6c78fff6ed75e3966032d2a75fb197f",
+      "statement_typed": "∀ (a a' r r' N p M : ℕ), LogisticCycles.IsPair a a' r r' N p M → LogisticCycles.kappa a a' N p M ≠ 0 ∧ (SignType.sign : ℝ → SignType) (LogisticCycles.threshold a' N - LogisticCycles.threshold a N) = (SignType.sign : ℤ → SignType) (LogisticCycles.kappa a a' N p M) ∧ (LogisticCycles.threshold a' N < LogisticCycles.threshold a N ↔ LogisticCycles.low a' N < min (M - 1) (LogisticCycles.low a N)) ∧ (LogisticCycles.low a' N < min (M - 1) (LogisticCycles.low a N) → a' = N - LogisticCycles.low a' N)"
+    },
+    {
+      "name": "LogisticCycles.distinct_thresholds",
+      "statement": "∀ (N : ℕ), 3 ≤ N → 2 * {y : ℝ | ∃ (a : ℕ), LogisticCycles.Red a N ∧ y = LogisticCycles.threshold a N}.ncard = N.totient",
+      "statement_sha256": "37448ba765a821d78e87dc7d18f59cb3c5aac86a7634bcf397f32ccfd330bf74"
+    },
+    {
+      "name": "LogisticCycles.equal_thresholds_iff",
+      "statement": "∀ (a a' N : ℕ), 3 ≤ N → LogisticCycles.Red a N → LogisticCycles.Red a' N → (LogisticCycles.threshold a N = LogisticCycles.threshold a' N ↔ a = a' ∨ a + a' = N)",
+      "statement_sha256": "01f228f98b487ae1d28200e8db51a6126098acf64a223007f6fd0867efa928f9"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "LogisticCycles.extreme_gap_limit",
+      "statement": "∀ (τ : ℝ), 0 < τ → ∃ (N₀ : ℕ), ∀ (a N : ℕ), N₀ ≤ N → 1 < a → a < N - 1 → a.Coprime N → |↑N * Real.log ↑N ^ 2 * (LogisticCycles.threshold a N - LogisticCycles.threshold 1 N) - Real.exp (-4)| < τ",
+      "statement_sha256": "f319b98f7e1eb10a43100fe78da70713fbf87750ed246289d2339d15c360dd0b",
+      "statement_typed": "∀ (τ : ℝ), 0 < τ → ∃ (N₀ : ℕ), ∀ (a N : ℕ), N₀ ≤ N → 1 < a → a < N - 1 → a.Coprime N → |(↑N : ℝ) * Real.log (↑N : ℝ) ^ 2 * (LogisticCycles.threshold a N - LogisticCycles.threshold 1 N) - Real.exp (-4)| < τ"
+    },
+    {
+      "name": "LogisticCycles.extreme_numerators",
+      "statement": "∀ (N : ℕ), 3 ≤ N → LogisticCycles.threshold 1 N = LogisticCycles.threshold (N - 1) N ∧ ∀ (a : ℕ), 1 < a → a < N - 1 → a.Coprime N → LogisticCycles.threshold 1 N < LogisticCycles.threshold a N",
+      "statement_sha256": "b734f2631052461095f4e566ec4427aad2f2679ab034771e833c39bfe30d70ae"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "LogisticCycles.failure_below_threshold",
+      "statement": "∀ (a N : ℕ), 3 ≤ N → LogisticCycles.Red a N → ∃ (δ : ℝ), 0 < δ ∧ δ < LogisticCycles.threshold a N ∧ ∀ (η : ℝ), LogisticCycles.threshold a N - δ < η → η < LogisticCycles.threshold a N → (∀ (x : ℝ), Function.minimalPeriod (LogisticCycles.gd (↑a / ↑N) η) x = N → 1 < |LogisticCycles.multiplier (↑a / ↑N) η x|) ∧ ¬LogisticCycles.Locked (↑a / ↑N) η N",
+      "statement_sha256": "61233bd9f804ae2487f7457958f40ad8769099b9ce7a68a44431c721818bd525",
+      "statement_typed": "∀ (a N : ℕ), 3 ≤ N → LogisticCycles.Red a N → ∃ (δ : ℝ), 0 < δ ∧ δ < LogisticCycles.threshold a N ∧ ∀ (η : ℝ), LogisticCycles.threshold a N - δ < η → η < LogisticCycles.threshold a N → (∀ (x : ℝ), Function.minimalPeriod (LogisticCycles.gd ((↑a : ℝ) / (↑N : ℝ)) η) x = N → 1 < |LogisticCycles.multiplier ((↑a : ℝ) / (↑N : ℝ)) η x|) ∧ ¬LogisticCycles.Locked ((↑a : ℝ) / (↑N : ℝ)) η N"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "LogisticCycles.fold_characterization",
+      "statement": "∀ (a N r : ℕ), 3 ≤ N → LogisticCycles.Red a N → 0 < r → r < N → a * r ≡ 1 [MOD N] → (∃! x : ℝ × ℝ, LogisticCycles.IsFold a N r x.1 x.2) ∧ ∀ (h z : ℝ), LogisticCycles.IsFold a N r h z → 6 < h ∧ LogisticCycles.threshold a N = ↑N * h ∧ |2 * LogisticCycles.band N h + LogisticCycles.tail (↑N * h) (LogisticCycles.turn (↑N * h) + h) - LogisticCycles.innerFlag a N * LogisticCycles.tail (↑N * h) (LogisticCycles.turn (↑N * h) + LogisticCycles.tail (↑N * h) (LogisticCycles.turn (↑N * h)) + h)| ≤ 160 * Real.exp (-2 * h)",
+      "statement_sha256": "10727b8babd0f0bc231b7e68ba0ca592babb9b3a305675b9bc9ebbd39a10caa2",
+      "statement_typed": "∀ (a N r : ℕ), 3 ≤ N → LogisticCycles.Red a N → 0 < r → r < N → a * r ≡ 1 [MOD N] → (∃! x : ℝ × ℝ, LogisticCycles.IsFold a N r x.1 x.2) ∧ ∀ (h z : ℝ), LogisticCycles.IsFold a N r h z → 6 < h ∧ LogisticCycles.threshold a N = (↑N : ℝ) * h ∧ |2 * LogisticCycles.band N h + LogisticCycles.tail ((↑N : ℝ) * h) (LogisticCycles.turn ((↑N : ℝ) * h) + h) - LogisticCycles.innerFlag a N * LogisticCycles.tail ((↑N : ℝ) * h) (LogisticCycles.turn ((↑N : ℝ) * h) + LogisticCycles.tail ((↑N : ℝ) * h) (LogisticCycles.turn ((↑N : ℝ) * h)) + h)| ≤ 160 * Real.exp (-2 * h)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "LogisticCycles.full_measure_cycle",
+      "statement": "∀ (a N : ℕ), LogisticCycles.Red a N → (LogisticCycles.goodSet a N).Nonempty ∧ 0 < LogisticCycles.threshold a N ∧ ∀ (η : ℝ), LogisticCycles.threshold a N < η → ∃ (p : ℝ), Function.minimalPeriod (LogisticCycles.gd (↑a / ↑N) η) p = N ∧ |LogisticCycles.multiplier (↑a / ↑N) η p| < 1 ∧ LogisticCycles.Captures (↑a / ↑N) η p ∧ LogisticCycles.SignCount (↑a / ↑N) η p a N ∧ ∀ (x : ℝ), 0 < Function.minimalPeriod (LogisticCycles.gd (↑a / ↑N) η) x → x ∉ LogisticCycles.orbit (↑a / ↑N) η p → 1 < |LogisticCycles.multiplier (↑a / ↑N) η x|",
+      "statement_sha256": "b70ea4a23c9e0f42d1667cf20d5c15aaf5a0cb420ad6f51e35335e7e1ee10c45",
+      "statement_typed": "∀ (a N : ℕ), LogisticCycles.Red a N → (LogisticCycles.goodSet a N).Nonempty ∧ 0 < LogisticCycles.threshold a N ∧ ∀ (η : ℝ), LogisticCycles.threshold a N < η → ∃ (p : ℝ), Function.minimalPeriod (LogisticCycles.gd ((↑a : ℝ) / (↑N : ℝ)) η) p = N ∧ |LogisticCycles.multiplier ((↑a : ℝ) / (↑N : ℝ)) η p| < 1 ∧ LogisticCycles.Captures ((↑a : ℝ) / (↑N : ℝ)) η p ∧ LogisticCycles.SignCount ((↑a : ℝ) / (↑N : ℝ)) η p a N ∧ ∀ (x : ℝ), 0 < Function.minimalPeriod (LogisticCycles.gd ((↑a : ℝ) / (↑N : ℝ)) η) x → x ∉ LogisticCycles.orbit ((↑a : ℝ) / (↑N : ℝ)) η p → 1 < |LogisticCycles.multiplier ((↑a : ℝ) / (↑N : ℝ)) η x|"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ",
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "LogisticCycles.gap_expansion",
+      "statement": "∃ (C : ℝ) (N₀ : ℕ), ∀ (a a' r r' N p M : ℕ) (h : ℝ), N₀ ≤ N → LogisticCycles.IsPair a a' r r' N p M → h = LogisticCycles.threshold a N / ↑N → |2 * LogisticCycles.factorW N h * Real.exp (↑(LogisticCycles.cutoff a a' N M) * h) / ↑N * (LogisticCycles.threshold a' N - LogisticCycles.threshold a N) - LogisticCycles.factorA N h * (2 * LogisticCycles.factorB N h * ↑(LogisticCycles.coefK a a' N p M) + ↑(LogisticCycles.coefL a a' N M))| ≤ C * (↑(LogisticCycles.cutoff a a' N M) + 1) * Real.exp (-h)",
+      "statement_sha256": "36542ea35641181d482e90c72af538b549657d8134295cb66fa18aa26ea8f56a",
+      "statement_typed": "∃ (C : ℝ) (N₀ : ℕ), ∀ (a a' r r' N p M : ℕ) (h : ℝ), N₀ ≤ N → LogisticCycles.IsPair a a' r r' N p M → h = LogisticCycles.threshold a N / (↑N : ℝ) → |2 * LogisticCycles.factorW N h * Real.exp ((↑(LogisticCycles.cutoff a a' N M) : ℝ) * h) / (↑N : ℝ) * (LogisticCycles.threshold a' N - LogisticCycles.threshold a N) - LogisticCycles.factorA N h * (2 * LogisticCycles.factorB N h * (↑(LogisticCycles.coefK a a' N p M) : ℝ) + (↑(LogisticCycles.coefL a a' N M) : ℝ))| ≤ C * ((↑(LogisticCycles.cutoff a a' N M) : ℝ) + 1) * Real.exp (-h)"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ",
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "LogisticCycles.gap_limit",
+      "statement": "∀ (ε : ℝ), 0 < ε → ∃ (N₀ : ℕ), ∀ (a a' r r' N p M : ℕ) (h : ℝ), N₀ ≤ N → LogisticCycles.IsPair a a' r r' N p M → h = LogisticCycles.threshold a N / ↑N → |2 * LogisticCycles.factorW N h * Real.exp (↑(LogisticCycles.cutoff a a' N M) * h) / ↑N * (LogisticCycles.threshold a' N - LogisticCycles.threshold a N) - 2 * Real.exp (-2) * ↑(LogisticCycles.kappa a a' N p M)| < ε",
+      "statement_sha256": "e08b153f4503c3f9af070b41216d5c4529857a0b8a6a670d3b614c61698420dd",
+      "statement_typed": "∀ (ε : ℝ), 0 < ε → ∃ (N₀ : ℕ), ∀ (a a' r r' N p M : ℕ) (h : ℝ), N₀ ≤ N → LogisticCycles.IsPair a a' r r' N p M → h = LogisticCycles.threshold a N / (↑N : ℝ) → |2 * LogisticCycles.factorW N h * Real.exp ((↑(LogisticCycles.cutoff a a' N M) : ℝ) * h) / (↑N : ℝ) * (LogisticCycles.threshold a' N - LogisticCycles.threshold a N) - 2 * Real.exp (-2) * (↑(LogisticCycles.kappa a a' N p M) : ℝ)| < ε"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ",
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "LogisticCycles.gap_ratio",
+      "statement": "∀ (ε : ℝ), 0 < ε → ∃ (N₀ : ℕ), ∀ (a a' r r' N p M : ℕ) (h : ℝ), N₀ ≤ N → LogisticCycles.IsPair a a' r r' N p M → h = LogisticCycles.threshold a N / ↑N → |(LogisticCycles.threshold a' N - LogisticCycles.threshold a N) / (↑(LogisticCycles.kappa a a' N p M) * Real.exp (-2) * ↑N * Real.exp (-(↑(LogisticCycles.cutoff a a' N M) * h))) - 1| < ε",
+      "statement_sha256": "50dfdbb9fbb0b90fd633cf5e8dddcef17b568662ff1578f327362575bd898df0",
+      "statement_typed": "∀ (ε : ℝ), 0 < ε → ∃ (N₀ : ℕ), ∀ (a a' r r' N p M : ℕ) (h : ℝ), N₀ ≤ N → LogisticCycles.IsPair a a' r r' N p M → h = LogisticCycles.threshold a N / (↑N : ℝ) → |(LogisticCycles.threshold a' N - LogisticCycles.threshold a N) / ((↑(LogisticCycles.kappa a a' N p M) : ℝ) * Real.exp (-2) * (↑N : ℝ) * Real.exp (-((↑(LogisticCycles.cutoff a a' N M) : ℝ) * h))) - 1| < ε"
+    },
+    {
+      "name": "LogisticCycles.inverse_exists_unique",
+      "statement": "∀ (a N : ℕ), LogisticCycles.Red a N → ∃! r : ℕ, 0 < r ∧ r < N ∧ a * r ≡ 1 [MOD N]",
+      "statement_sha256": "800481c3d25488ee95a8517cb70da886211e2c4e8b3febf5f7212a76fdfa605b"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "LogisticCycles.label_denominator_cycle_law",
+      "statement": "(∀ (a N : ℕ), LogisticCycles.Red a N → (LogisticCycles.goodSet a N).Nonempty ∧ 0 < LogisticCycles.threshold a N ∧ (∀ (η : ℝ), LogisticCycles.threshold a N < η → LogisticCycles.Locked (↑a / ↑N) η N) ∧ ∀ (δ : ℝ), 0 < δ → ∃ (η : ℝ), LogisticCycles.threshold a N - δ < η ∧ η ≤ LogisticCycles.threshold a N ∧ ¬LogisticCycles.Locked (↑a / ↑N) η N) ∧ (∀ (ε : ℝ), 0 < ε → ∃ (N₀ : ℕ), ∀ (a N : ℕ), N₀ ≤ N → LogisticCycles.Red a N → |LogisticCycles.threshold a N / (2 * ↑N * Real.log ↑N) - 1| < ε) ∧ (∀ (a a' N : ℕ), 3 ≤ N → LogisticCycles.Red a N → LogisticCycles.Red a' N → (LogisticCycles.threshold a N = LogisticCycles.threshold a' N ↔ a = a' ∨ a + a' = N)) ∧ ∀ (a a' r r' N p M : ℕ), 3 ≤ N → LogisticCycles.Red a N → LogisticCycles.Red a' N → a * r ≡ 1 [MOD N] → a' * r' ≡ 1 [MOD N] → 0 < r → r < r' → 2 * r' < N → LogisticCycles.Simplest r r' N p M → LogisticCycles.kappa a a' N p M ≠ 0 ∧ SignType.sign (LogisticCycles.threshold a' N - LogisticCycles.threshold a N) = SignType.sign (LogisticCycles.kappa a a' N p M)",
+      "statement_sha256": "670e247d0bfbb3d299b46cafd0a6812bfdd19ce34da3216d4ab5bffcdd5dbe34",
+      "statement_typed": "(∀ (a N : ℕ), LogisticCycles.Red a N → (LogisticCycles.goodSet a N).Nonempty ∧ 0 < LogisticCycles.threshold a N ∧ (∀ (η : ℝ), LogisticCycles.threshold a N < η → LogisticCycles.Locked ((↑a : ℝ) / (↑N : ℝ)) η N) ∧ ∀ (δ : ℝ), 0 < δ → ∃ (η : ℝ), LogisticCycles.threshold a N - δ < η ∧ η ≤ LogisticCycles.threshold a N ∧ ¬LogisticCycles.Locked ((↑a : ℝ) / (↑N : ℝ)) η N) ∧ (∀ (ε : ℝ), 0 < ε → ∃ (N₀ : ℕ), ∀ (a N : ℕ), N₀ ≤ N → LogisticCycles.Red a N → |LogisticCycles.threshold a N / (2 * (↑N : ℝ) * Real.log (↑N : ℝ)) - 1| < ε) ∧ (∀ (a a' N : ℕ), 3 ≤ N → LogisticCycles.Red a N → LogisticCycles.Red a' N → (LogisticCycles.threshold a N = LogisticCycles.threshold a' N ↔ a = a' ∨ a + a' = N)) ∧ ∀ (a a' r r' N p M : ℕ), 3 ≤ N → LogisticCycles.Red a N → LogisticCycles.Red a' N → a * r ≡ 1 [MOD N] → a' * r' ≡ 1 [MOD N] → 0 < r → r < r' → 2 * r' < N → LogisticCycles.Simplest r r' N p M → LogisticCycles.kappa a a' N p M ≠ 0 ∧ (SignType.sign : ℝ → SignType) (LogisticCycles.threshold a' N - LogisticCycles.threshold a N) = (SignType.sign : ℤ → SignType) (LogisticCycles.kappa a a' N p M)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "LogisticCycles.lower_and_upper_side",
+      "statement": "(∀ (a a' N : ℕ), LogisticCycles.IsLower a N → LogisticCycles.IsUpper a' N → LogisticCycles.threshold a N < LogisticCycles.threshold a' N) ∧ ∀ (τ : ℝ), 0 < τ → ∃ (N₀ : ℕ), ∀ (a a' N : ℕ), N₀ ≤ N → LogisticCycles.IsLower a N → LogisticCycles.IsUpper a' N → |↑N ^ 3 * Real.log ↑N ^ 4 * (LogisticCycles.threshold a' N - LogisticCycles.threshold a N) - 4 * Real.exp (-6)| < τ",
+      "statement_sha256": "f8d264303c16237fd1efef37ea381094713c3cccd47939a65fbaff7eb16e6198",
+      "statement_typed": "(∀ (a a' N : ℕ), LogisticCycles.IsLower a N → LogisticCycles.IsUpper a' N → LogisticCycles.threshold a N < LogisticCycles.threshold a' N) ∧ ∀ (τ : ℝ), 0 < τ → ∃ (N₀ : ℕ), ∀ (a a' N : ℕ), N₀ ≤ N → LogisticCycles.IsLower a N → LogisticCycles.IsUpper a' N → |(↑N : ℝ) ^ 3 * Real.log (↑N : ℝ) ^ 4 * (LogisticCycles.threshold a' N - LogisticCycles.threshold a N) - 4 * Real.exp (-6)| < τ"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "LogisticCycles.numerator_two",
+      "statement": "(∀ (N : ℕ), 5 ≤ N → Odd N → LogisticCycles.threshold (N - 2) N = LogisticCycles.threshold 2 N ∧ (∀ (a : ℕ), LogisticCycles.IsLower a N → LogisticCycles.threshold a N < LogisticCycles.threshold 2 N) ∧ ∀ (a' : ℕ), LogisticCycles.IsUpper a' N → LogisticCycles.threshold 2 N < LogisticCycles.threshold a' N) ∧ ∀ (τ : ℝ), 0 < τ → ∃ (N₀ : ℕ), ∀ (N : ℕ), N₀ ≤ N → Odd N → (∀ (a : ℕ), LogisticCycles.IsLower a N → |↑N ^ 3 * Real.log ↑N ^ 4 * (LogisticCycles.threshold 2 N - LogisticCycles.threshold a N) - 3 * Real.exp (-6)| < τ) ∧ ∀ (a' : ℕ), LogisticCycles.IsUpper a' N → |↑N ^ 3 * Real.log ↑N ^ 4 * (LogisticCycles.threshold a' N - LogisticCycles.threshold 2 N) - Real.exp (-6)| < τ",
+      "statement_sha256": "5bcfdd73a30a051edb3a170712ccf42d24a8cf4a2a0ffcc651045006f3aedda7",
+      "statement_typed": "(∀ (N : ℕ), 5 ≤ N → Odd N → LogisticCycles.threshold (N - 2) N = LogisticCycles.threshold 2 N ∧ (∀ (a : ℕ), LogisticCycles.IsLower a N → LogisticCycles.threshold a N < LogisticCycles.threshold 2 N) ∧ ∀ (a' : ℕ), LogisticCycles.IsUpper a' N → LogisticCycles.threshold 2 N < LogisticCycles.threshold a' N) ∧ ∀ (τ : ℝ), 0 < τ → ∃ (N₀ : ℕ), ∀ (N : ℕ), N₀ ≤ N → Odd N → (∀ (a : ℕ), LogisticCycles.IsLower a N → |(↑N : ℝ) ^ 3 * Real.log (↑N : ℝ) ^ 4 * (LogisticCycles.threshold 2 N - LogisticCycles.threshold a N) - 3 * Real.exp (-6)| < τ) ∧ ∀ (a' : ℕ), LogisticCycles.IsUpper a' N → |(↑N : ℝ) ^ 3 * Real.log (↑N : ℝ) ^ 4 * (LogisticCycles.threshold a' N - LogisticCycles.threshold 2 N) - Real.exp (-6)| < τ"
+    },
+    {
+      "name": "LogisticCycles.representative_unique",
+      "statement": "∀ (a N : ℕ), 3 ≤ N → LogisticCycles.Red a N → ((∃ (r : ℕ), LogisticCycles.IsRep a N r) ∧ ¬∃ (r : ℕ), LogisticCycles.IsRep (N - a) N r) ∨ (∃ (r : ℕ), LogisticCycles.IsRep (N - a) N r) ∧ ¬∃ (r : ℕ), LogisticCycles.IsRep a N r",
+      "statement_sha256": "92a80829416b78b76bca9680b6022ad2705c61aaddb9eab80889d62dc6c5988b"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "LogisticCycles.saddle_node_at_threshold",
+      "statement": "∀ (a N : ℕ), 3 ≤ N → LogisticCycles.Red a N → ∃ (γ : ℝ → ℝ), Function.minimalPeriod (LogisticCycles.gd (↑a / ↑N) (LogisticCycles.threshold a N)) (γ (LogisticCycles.threshold a N)) = N ∧ LogisticCycles.Captures (↑a / ↑N) (LogisticCycles.threshold a N) (γ (LogisticCycles.threshold a N)) ∧ LogisticCycles.SignCount (↑a / ↑N) (LogisticCycles.threshold a N) (γ (LogisticCycles.threshold a N)) a N ∧ (∀ x ∈ LogisticCycles.orbit (↑a / ↑N) (LogisticCycles.threshold a N) (γ (LogisticCycles.threshold a N)), LogisticCycles.displacement (↑a / ↑N) N x (LogisticCycles.threshold a N) = 0 ∧ deriv (fun (z : ℝ) => LogisticCycles.displacement (↑a / ↑N) N z (LogisticCycles.threshold a N)) x = 0 ∧ deriv (deriv fun (z : ℝ) => LogisticCycles.displacement (↑a / ↑N) N z (LogisticCycles.threshold a N)) x * deriv (fun (η : ℝ) => LogisticCycles.displacement (↑a / ↑N) N x η) (LogisticCycles.threshold a N) < 0) ∧ ContinuousOn γ (Set.Ici (LogisticCycles.threshold a N)) ∧ ∀ (η : ℝ), LogisticCycles.threshold a N < η → Function.minimalPeriod (LogisticCycles.gd (↑a / ↑N) η) (γ η) = N ∧ |LogisticCycles.multiplier (↑a / ↑N) η (γ η)| < 1 ∧ LogisticCycles.Captures (↑a / ↑N) η (γ η)",
+      "statement_sha256": "17c7f651b73d0412787530b9182e961332384c3cbfb3a271a86830f436df6132",
+      "statement_typed": "∀ (a N : ℕ), 3 ≤ N → LogisticCycles.Red a N → ∃ (γ : ℝ → ℝ), Function.minimalPeriod (LogisticCycles.gd ((↑a : ℝ) / (↑N : ℝ)) (LogisticCycles.threshold a N)) (γ (LogisticCycles.threshold a N)) = N ∧ LogisticCycles.Captures ((↑a : ℝ) / (↑N : ℝ)) (LogisticCycles.threshold a N) (γ (LogisticCycles.threshold a N)) ∧ LogisticCycles.SignCount ((↑a : ℝ) / (↑N : ℝ)) (LogisticCycles.threshold a N) (γ (LogisticCycles.threshold a N)) a N ∧ (∀ x ∈ LogisticCycles.orbit ((↑a : ℝ) / (↑N : ℝ)) (LogisticCycles.threshold a N) (γ (LogisticCycles.threshold a N)), LogisticCycles.displacement ((↑a : ℝ) / (↑N : ℝ)) N x (LogisticCycles.threshold a N) = 0 ∧ deriv (fun (z : ℝ) => LogisticCycles.displacement ((↑a : ℝ) / (↑N : ℝ)) N z (LogisticCycles.threshold a N)) x = 0 ∧ deriv (deriv fun (z : ℝ) => LogisticCycles.displacement ((↑a : ℝ) / (↑N : ℝ)) N z (LogisticCycles.threshold a N)) x * deriv (fun (η : ℝ) => LogisticCycles.displacement ((↑a : ℝ) / (↑N : ℝ)) N x η) (LogisticCycles.threshold a N) < 0) ∧ ContinuousOn γ (Set.Ici (LogisticCycles.threshold a N)) ∧ ∀ (η : ℝ), LogisticCycles.threshold a N < η → Function.minimalPeriod (LogisticCycles.gd ((↑a : ℝ) / (↑N : ℝ)) η) (γ η) = N ∧ |LogisticCycles.multiplier ((↑a : ℝ) / (↑N : ℝ)) η (γ η)| < 1 ∧ LogisticCycles.Captures ((↑a : ℝ) / (↑N : ℝ)) η (γ η)"
+    },
+    {
+      "name": "LogisticCycles.simplest_fraction",
+      "statement": "∀ (a a' r r' N : ℕ), LogisticCycles.IsRep a N r → LogisticCycles.IsRep a' N r' → r < r' → (∃! x : ℕ × ℕ, LogisticCycles.Simplest r r' N x.1 x.2) ∧ ∀ (p M : ℕ), LogisticCycles.Simplest r r' N p M → 3 ≤ M ∧ 0 < 2 * p ∧ 2 * p < M",
+      "statement_sha256": "ef9e477a13fe0e4b52ea4fa6d364fe24ddbe8efeeff704863604349e03b51748"
+    },
+    {
+      "name": "LogisticCycles.threshold_reflection",
+      "statement": "∀ (a N : ℕ), LogisticCycles.Red a N → LogisticCycles.threshold a N = LogisticCycles.threshold (N - a) N",
+      "statement_sha256": "0856de364d1a6f91398774f50331eb0ce97b7f50aaf42d0aebad67c2a3ccdeac"
+    },
+    {
+      "name": "LogisticCycles.two_point_threshold",
+      "statement": "LogisticCycles.threshold 1 2 = 8 ∧ ∀ (η : ℝ), 0 < η → η ≤ 8 → ∀ (z : ℝ), Function.minimalPeriod (LogisticCycles.gd (1 / 2) η) z ≠ 2",
+      "statement_sha256": "f75c6a514940323ba1c20c211d06e16abdcf2d144c284df2f6ae606c24708fb8"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "LogisticCycles.uniform_asymptotics",
+      "statement": "∀ (ε : ℝ), 0 < ε → ∃ (N₀ : ℕ), ∀ (a N : ℕ), N₀ ≤ N → LogisticCycles.Red a N → |LogisticCycles.threshold a N / ↑N - 2 * Real.log (LogisticCycles.threshold a N) - (2 - 2 * Real.log 2)| < ε ∧ |LogisticCycles.threshold a N / (2 * ↑N * Real.log ↑N) - 1| < ε",
+      "statement_sha256": "8058df6680dba2db610a43d10cc695f2828dc4f63d53fd91b6da074bc21d53ba",
+      "statement_typed": "∀ (ε : ℝ), 0 < ε → ∃ (N₀ : ℕ), ∀ (a N : ℕ), N₀ ≤ N → LogisticCycles.Red a N → |LogisticCycles.threshold a N / (↑N : ℝ) - 2 * Real.log (LogisticCycles.threshold a N) - (2 - 2 * Real.log 2)| < ε ∧ |LogisticCycles.threshold a N / (2 * (↑N : ℝ) * Real.log (↑N : ℝ)) - 1| < ε"
+    }
+  ]
+}

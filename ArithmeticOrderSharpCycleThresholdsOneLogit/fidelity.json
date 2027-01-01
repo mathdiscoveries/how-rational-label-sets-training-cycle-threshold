@@ -1,0 +1,845 @@
+{
+  "schema_version": 2,
+  "discipline": "stat-ml",
+  "sources_sha256": "f1c8155b2fea18ad1337950ed10d554e36d0e039ba2b16d69d7fe40020f586b9",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "scope": {
+    "axiom_reports": 609,
+    "compared_theorems": 22,
+    "supporting": 587,
+    "note": "ArithmeticOrderSharpCycleThresholdsOneLogit/Verify.lean runs #print axioms on 609 declarations: the 22 library theorems that prove the statements compared in Challenge.lean and 587 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "is_main": true,
+      "informal_statement": "For a classifier trained on one example, the conjectured cycle law holds. If the target probability has reduced denominator N, then above a sharp learning rate almost every starting score approaches the same cycle of length N. The threshold grows like 2N log N. At each denominator, a rule using modular inverses ranks all the thresholds, with ties only for complementary probabilities. [Theorem context: For every reduced a/N with N >= 2, E(a,N) is a positive real number, every step size above it is N-locked, and there are step sizes at or arbitrarily little below it that are not. E(a,N)/(2N log N) tends to 1 uniformly in a. For N >= 3 two thresholds agree only for a' = a or a' = N - a, and for two representatives with θ(a) < θ(a') the sign of E(a',N) - E(a,N) is the sign of κ, which is not 0.]",
+      "lean_theorem": "LogisticCycles.label_denominator_cycle_law",
+      "lean_statement_sha256": "670e247d0bfbb3d299b46cafd0a6812bfdd19ce34da3216d4ab5bffcdd5dbe34",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "LogisticCycles.label_denominator_cycle_law states all four parts of the summary: for every LogisticCycles.Red a N, LogisticCycles.goodSet a N is nonempty, 0 < LogisticCycles.threshold a N, every learning rate above LogisticCycles.threshold a N satisfies LogisticCycles.Locked ((a : ℝ) / N) η N, and for every δ > 0 some learning rate in (LogisticCycles.threshold a N - δ, LogisticCycles.threshold a N] fails LogisticCycles.Locked; LogisticCycles.threshold a N / (2 * N * Real.log N) tends to 1 uniformly in a; for 3 ≤ N, equal thresholds occur iff a = a' or a + a' = N; and for ordered representatives with modular inverses r < r' and simplest separating fraction p / M, LogisticCycles.kappa a a' N p M ≠ 0 and SignType.sign (LogisticCycles.threshold a' N - LogisticCycles.threshold a N) = SignType.sign (LogisticCycles.kappa a a' N p M)."
+    },
+    {
+      "id": "C2",
+      "is_main": true,
+      "informal_statement": "The sharp cycle threshold theorem determines the last loss of convergence to a common training cycle and gives the exact order of the thresholds for all labels with the same reduced denominator. [Theorem context: For every reduced a/N with N >= 2, E(a,N) is a positive real number, every step size above it is N-locked, and there are step sizes at or arbitrarily little below it that are not. E(a,N)/(2N log N) tends to 1 uniformly in a. For N >= 3 two thresholds agree only for a' = a or a' = N - a, and for two representatives with θ(a) < θ(a') the sign of E(a',N) - E(a,N) is the sign of κ, which is not 0.]",
+      "lean_theorem": "LogisticCycles.label_denominator_cycle_law",
+      "lean_statement_sha256": "670e247d0bfbb3d299b46cafd0a6812bfdd19ce34da3216d4ab5bffcdd5dbe34",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "LogisticCycles.label_denominator_cycle_law establishes both components of the key result: the sharp last-locking threshold LogisticCycles.threshold a N above which LogisticCycles.Locked ((a : ℝ) / N) η N holds and at or arbitrarily near below which it fails, and the complete tie characterization and modular-inverse sign-of-LogisticCycles.kappa ordering of all reduced labels with the same denominator N ≥ 3."
+    },
+    {
+      "id": "C3",
+      "is_main": true,
+      "informal_statement": "For every such pair, 0 < E(a,N) < ∞. At every η > E(a,N) there is a cycle of least period N with multiplier of absolute value strictly below one and basin of full measure. It has exactly a positive and N − a negative points. Every other periodic orbit has multiplier of absolute value strictly above one.",
+      "lean_theorem": "LogisticCycles.full_measure_cycle",
+      "lean_statement_sha256": "b70ea4a23c9e0f42d1667cf20d5c15aaf5a0cb420ad6f51e35335e7e1ee10c45",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For every LogisticCycles.Red a N, LogisticCycles.full_measure_cycle proves (LogisticCycles.goodSet a N).Nonempty (excluding the real sInf empty-set default and giving finiteness) and 0 < LogisticCycles.threshold a N, and for every η > LogisticCycles.threshold a N produces p with Function.minimalPeriod (LogisticCycles.gd ((a : ℝ) / N) η) p = N, |LogisticCycles.multiplier ((a : ℝ) / N) η p| < 1, LogisticCycles.Captures ((a : ℝ) / N) η p, LogisticCycles.SignCount ((a : ℝ) / N) η p a N, and 1 < |LogisticCycles.multiplier ((a : ℝ) / N) η x| for every periodic x outside LogisticCycles.orbit ((a : ℝ) / N) η p.",
+      "nonvacuous_witness": "LogisticCycles.Sanity.full_measure_cycle_nonvacuous"
+    },
+    {
+      "id": "C4",
+      "is_main": true,
+      "informal_statement": "For N = 2 the threshold is 8 and no two-cycle exists at or below it.",
+      "lean_theorem": "LogisticCycles.two_point_threshold",
+      "lean_statement_sha256": "f75c6a514940323ba1c20c211d06e16abdcf2d144c284df2f6ae606c24708fb8",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "LogisticCycles.two_point_threshold proves LogisticCycles.threshold 1 2 = 8 (a = 1 being the unique reduced numerator for N = 2) and that for every η with 0 < η ≤ 8 and every z : ℝ, Function.minimalPeriod (LogisticCycles.gd (1 / 2) η) z ≠ 2."
+    },
+    {
+      "id": "C5",
+      "is_main": true,
+      "informal_statement": "The step size E itself is N-locked with the same sign count. The cycle arises in a nondegenerate saddle-node of F_η^N at E. Precisely, at each point of this cycle, with P(z,η) = F_η^N(z) − z, one has P = P_z = 0, P_zz P_η < 0 at η = E. The local attracting branch for η > E is the full-measure cycle above.",
+      "lean_theorem": "LogisticCycles.saddle_node_at_threshold",
+      "lean_statement_sha256": "17c7f651b73d0412787530b9182e961332384c3cbfb3a271a86830f436df6132",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For 3 ≤ N and LogisticCycles.Red a N, LogisticCycles.saddle_node_at_threshold exhibits γ : ℝ → ℝ continuous on Set.Ici (LogisticCycles.threshold a N) such that at η = LogisticCycles.threshold a N, γ(η) generates an N-cycle satisfying LogisticCycles.Captures and LogisticCycles.SignCount, every x in its LogisticCycles.orbit satisfies LogisticCycles.displacement = 0, zero first spatial derivative, and strictly negative product of second spatial derivative and parameter derivative, and for every η > LogisticCycles.threshold a N, γ(η) gives a strictly attracting N-cycle with LogisticCycles.Captures (which is unique by LogisticCycles.full_measure_cycle).",
+      "nonvacuous_witness": "LogisticCycles.Sanity.saddle_node_at_threshold_nonvacuous"
+    },
+    {
+      "id": "C6",
+      "is_main": true,
+      "informal_statement": "For some 0 < δ < E depending on a, N, every η ∈ (E − δ, E) has no cycle of least period N with multiplier of absolute value at most one, and is not N-locked.",
+      "lean_theorem": "LogisticCycles.failure_below_threshold",
+      "lean_statement_sha256": "61233bd9f804ae2487f7457958f40ad8769099b9ce7a68a44431c721818bd525",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For 3 ≤ N and LogisticCycles.Red a N, LogisticCycles.failure_below_threshold proves the existence of δ with 0 < δ < LogisticCycles.threshold a N such that every η in (LogisticCycles.threshold a N - δ, LogisticCycles.threshold a N) satisfies 1 < |LogisticCycles.multiplier ((a : ℝ) / N) η x| for every x of minimal period N (equivalently, no N-cycle has multiplier of absolute value at most 1) and ¬ LogisticCycles.Locked ((a : ℝ) / N) η N.",
+      "nonvacuous_witness": "LogisticCycles.Sanity.failure_below_threshold_nonvacuous"
+    },
+    {
+      "id": "C7",
+      "is_main": true,
+      "informal_statement": "Uniformly over the allowed numerators as N → ∞, E(a,N)/N − 2 log E(a,N) → 2 − 2 log 2, E(a,N)/(2N log N) → 1.",
+      "lean_theorem": "LogisticCycles.uniform_asymptotics",
+      "lean_statement_sha256": "8058df6680dba2db610a43d10cc695f2828dc4f63d53fd91b6da074bc21d53ba",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "LogisticCycles.uniform_asymptotics quantifies ∀ ε > 0, ∃ N₀, ∀ a N, N₀ ≤ N → LogisticCycles.Red a N → ..., matching uniform convergence over all reduced numerators for both |LogisticCycles.threshold a N / N - 2 * Real.log (LogisticCycles.threshold a N) - (2 - 2 * Real.log 2)| < ε and |LogisticCycles.threshold a N / (2 * N * Real.log N) - 1| < ε.",
+      "nonvacuous_witness": "LogisticCycles.Sanity.uniform_asymptotics_nonvacuous"
+    },
+    {
+      "id": "C8",
+      "is_main": true,
+      "informal_statement": "There is exactly one pair of real numbers (h,z) satisfying h ≥ 6, |w| ≤ .02, z − t, −F_η^{N−r}(z) − t ∈ [−.25,.45], F_η^N(z) = z, (F_η^N)′(z) = 1. For this pair h > 6, E(a,N) = Nh, and |2w + d(t+h) − I d(t+d(t)+h)| ≤ 160 e^{−2h}.",
+      "lean_theorem": "LogisticCycles.fold_characterization",
+      "lean_statement_sha256": "10727b8babd0f0bc231b7e68ba0ca592babb9b3a305675b9bc9ebbd39a10caa2",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For 3 ≤ N, LogisticCycles.Red a N, 0 < r < N, and a * r ≡ 1 [MOD N], LogisticCycles.fold_characterization proves unique existence of (h, z) satisfying all six fields of LogisticCycles.IsFold a N r h z (6 ≤ h, |LogisticCycles.band N h| ≤ 1 / 50, both offsets in [-1 / 4, 9 / 20], return equation, and unit derivative), and for this pair proves 6 < h, LogisticCycles.threshold a N = N * h, and the 160 * Real.exp (-2 * h) bound using LogisticCycles.band, LogisticCycles.tail, LogisticCycles.turn, and LogisticCycles.innerFlag.",
+      "nonvacuous_witness": "LogisticCycles.Sanity.fold_characterization_nonvacuous"
+    },
+    {
+      "id": "C9",
+      "is_main": true,
+      "informal_statement": "For every N ≥ 3, E(1,N) = E(N−1,N), and for every integer 1 < a < N−1 coprime to N, E(1,N) < E(a,N).",
+      "lean_theorem": "LogisticCycles.extreme_numerators",
+      "lean_statement_sha256": "b734f2631052461095f4e566ec4427aad2f2679ab034771e833c39bfe30d70ae",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For every N ≥ 3, LogisticCycles.extreme_numerators proves LogisticCycles.threshold 1 N = LogisticCycles.threshold (N - 1) N and LogisticCycles.threshold 1 N < LogisticCycles.threshold a N for every 1 < a < N - 1 with Nat.Coprime a N.",
+      "nonvacuous_witness": "LogisticCycles.Sanity.extreme_numerators_nonvacuous"
+    },
+    {
+      "id": "C10",
+      "is_main": true,
+      "informal_statement": "N (log N)² (E(a,N) - E(1,N)) tends to e^(-4), uniformly over 1 < a < N - 1 coprime to N.",
+      "lean_theorem": "LogisticCycles.extreme_gap_limit",
+      "lean_statement_sha256": "f319b98f7e1eb10a43100fe78da70713fbf87750ed246289d2339d15c360dd0b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "LogisticCycles.extreme_gap_limit proves that for every τ > 0 there is N₀ depending only on τ such that for all N ≥ N₀ and all interior coprime numerators 1 < a < N - 1, |N * Real.log N ^ 2 * (LogisticCycles.threshold a N - LogisticCycles.threshold 1 N) - Real.exp (-4)| < τ.",
+      "nonvacuous_witness": "LogisticCycles.Sanity.extreme_gap_limit_nonvacuous"
+    },
+    {
+      "id": "C11",
+      "is_main": true,
+      "informal_statement": "Reflection gives E(a,N) = E(N−a,N).",
+      "lean_theorem": "LogisticCycles.threshold_reflection",
+      "lean_statement_sha256": "0856de364d1a6f91398774f50331eb0ce97b7f50aaf42d0aebad67c2a3ccdeac",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "LogisticCycles.threshold_reflection proves LogisticCycles.threshold a N = LogisticCycles.threshold (N - a) N for every LogisticCycles.Red a N (all N ≥ 2).",
+      "nonvacuous_witness": "LogisticCycles.Sanity.threshold_reflection_nonvacuous"
+    },
+    {
+      "id": "C12",
+      "is_main": true,
+      "informal_statement": "κ ≠ 0, sgn(E(a′,N) − E(a,N)) = sgn κ. In increasing order of θ, a pair has decreasing thresholds exactly when m(a′) < min{M−1, m(a)}, in which case a′ = N − m(a′).",
+      "lean_theorem": "LogisticCycles.complete_ordering",
+      "lean_statement_sha256": "df4e63bfa0a92774e929eb2dfabfd5cdf6c78fff6ed75e3966032d2a75fb197f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Under LogisticCycles.IsPair a a' r r' N p M, LogisticCycles.complete_ordering proves all four assertions: LogisticCycles.kappa a a' N p M ≠ 0, SignType.sign (LogisticCycles.threshold a' N - LogisticCycles.threshold a N) = SignType.sign (LogisticCycles.kappa a a' N p M), LogisticCycles.threshold a' N < LogisticCycles.threshold a N ↔ LogisticCycles.low a' N < min (M - 1) (LogisticCycles.low a N), and the implication to a' = N - LogisticCycles.low a' N.",
+      "nonvacuous_witness": "LogisticCycles.Sanity.complete_ordering_nonvacuous"
+    },
+    {
+      "id": "C13",
+      "is_main": true,
+      "informal_statement": "At fixed N, the only equal thresholds are for identical or reflected numerators.",
+      "lean_theorem": "LogisticCycles.equal_thresholds_iff",
+      "lean_statement_sha256": "01f228f98b487ae1d28200e8db51a6126098acf64a223007f6fd0867efa928f9",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For 3 ≤ N, LogisticCycles.Red a N, and LogisticCycles.Red a' N, LogisticCycles.equal_thresholds_iff proves the equivalence LogisticCycles.threshold a N = LogisticCycles.threshold a' N ↔ a = a' ∨ a + a' = N.",
+      "nonvacuous_witness": "LogisticCycles.Sanity.equal_thresholds_iff_nonvacuous"
+    },
+    {
+      "id": "C14",
+      "is_main": true,
+      "informal_statement": "There are φ(N)/2 distinct values, where φ(N) counts the reduced numerators.",
+      "lean_theorem": "LogisticCycles.distinct_thresholds",
+      "lean_statement_sha256": "37448ba765a821d78e87dc7d18f59cb3c5aac86a7634bcf397f32ccfd330bf74",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For every N ≥ 3, LogisticCycles.distinct_thresholds proves 2 * {y : ℝ | ∃ a : ℕ, LogisticCycles.Red a N ∧ y = LogisticCycles.threshold a N}.ncard = N.totient, matching φ(N) / 2 without natural-number division truncation.",
+      "nonvacuous_witness": "LogisticCycles.Sanity.distinct_thresholds_nonvacuous"
+    },
+    {
+      "id": "C15",
+      "is_main": true,
+      "informal_statement": "(2W e^{Jh}/N) (E(a′,N) − E(a,N)) = A(2BK + L) + O((J+1) e^{−h})",
+      "lean_theorem": "LogisticCycles.gap_expansion",
+      "lean_statement_sha256": "36542ea35641181d482e90c72af538b549657d8134295cb66fa18aa26ea8f56a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "LogisticCycles.gap_expansion proves the existence of an absolute constant C : ℝ and threshold N₀ : ℕ such that for all N ≥ N₀, every LogisticCycles.IsPair a a' r r' N p M, and h = LogisticCycles.threshold a N / N, the scaled gap differs from LogisticCycles.factorA N h * (2 * LogisticCycles.factorB N h * LogisticCycles.coefK a a' N p M + LogisticCycles.coefL a a' N M) by at most C * (LogisticCycles.cutoff a a' N M + 1) * Real.exp (-h)."
+    },
+    {
+      "id": "C16",
+      "is_main": true,
+      "informal_statement": "(2W e^{Jh}/N) (E(a′,N) − E(a,N)) = 2e^{−2} κ + o(1)",
+      "lean_theorem": "LogisticCycles.gap_limit",
+      "lean_statement_sha256": "e08b153f4503c3f9af070b41216d5c4529857a0b8a6a670d3b614c61698420dd",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "LogisticCycles.gap_limit proves that for every ε > 0 there exists N₀ depending only on ε such that for all N ≥ N₀, all LogisticCycles.IsPair a a' r r' N p M (including growing LogisticCycles.cutoff), and h = LogisticCycles.threshold a N / N, the scaled gap lies within ε of 2 * Real.exp (-2) * LogisticCycles.kappa a a' N p M.",
+      "nonvacuous_witness": "LogisticCycles.Sanity.gap_limit_nonvacuous"
+    },
+    {
+      "id": "C17",
+      "is_main": true,
+      "informal_statement": "The gap divided by κ e^(-2) N e^(-Jh) tends to 1 as N → ∞, uniformly over all pairs.",
+      "lean_theorem": "LogisticCycles.gap_ratio",
+      "lean_statement_sha256": "50dfdbb9fbb0b90fd633cf5e8dddcef17b568662ff1578f327362575bd898df0",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "LogisticCycles.gap_ratio proves that for every ε > 0 there exists N₀ depending only on ε such that for all N ≥ N₀, all LogisticCycles.IsPair a a' r r' N p M, and h = LogisticCycles.threshold a N / N, |(LogisticCycles.threshold a' N - LogisticCycles.threshold a N) / (LogisticCycles.kappa a a' N p M * Real.exp (-2) * N * Real.exp (-(LogisticCycles.cutoff a a' N M * h))) - 1| < ε.",
+      "nonvacuous_witness": "LogisticCycles.Sanity.gap_ratio_nonvacuous"
+    },
+    {
+      "id": "C18",
+      "is_main": true,
+      "informal_statement": "For a on the lower side and a′ on the upper side, E(a,N) < E(a′,N) and N³ (log N)⁴ (E(a′,N) − E(a,N)) → 4e^{−6}. These limits are uniform over the indicated choices.",
+      "lean_theorem": "LogisticCycles.lower_and_upper_side",
+      "lean_statement_sha256": "f8d264303c16237fd1efef37ea381094713c3cccd47939a65fbaff7eb16e6198",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "LogisticCycles.lower_and_upper_side proves both LogisticCycles.threshold a N < LogisticCycles.threshold a' N whenever LogisticCycles.IsLower a N and LogisticCycles.IsUpper a' N, and the uniform limit N ^ 3 * Real.log N ^ 4 * (LogisticCycles.threshold a' N - LogisticCycles.threshold a N) → 4 * Real.exp (-6) as N → ∞."
+    },
+    {
+      "id": "C19",
+      "is_main": true,
+      "informal_statement": "For odd N ≥ 5, the class {2,N−2} lies strictly above every such lower-side class and strictly below every such upper-side class. With the same scaling, its positive gaps from the lower and upper sides tend respectively to 3e^{−6} and e^{−6}.",
+      "lean_theorem": "LogisticCycles.numerator_two",
+      "lean_statement_sha256": "5bcfdd73a30a051edb3a170712ccf42d24a8cf4a2a0ffcc651045006f3aedda7",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "LogisticCycles.numerator_two proves for every odd N ≥ 5 that LogisticCycles.threshold (N - 2) N = LogisticCycles.threshold 2 N, LogisticCycles.threshold a N < LogisticCycles.threshold 2 N for all LogisticCycles.IsLower a N, and LogisticCycles.threshold 2 N < LogisticCycles.threshold a' N for all LogisticCycles.IsUpper a' N, together with the uniform N ^ 3 * Real.log N ^ 4 limits 3 * Real.exp (-6) and Real.exp (-6) for the two gaps."
+    },
+    {
+      "id": "S1",
+      "is_main": false,
+      "informal_statement": "For a point `p` whose least period is positive, a start `z` is in the basin of the cycle exactly when there\nis a shift `j` with `F^n(z) - F^(n+j)(p) → 0`.",
+      "lean_theorem": "LogisticCycles.basin_iff_phase",
+      "lean_statement_sha256": "67df64d38538614760e525b7200ca5b338e865231d7f716abf0fb57345d0587b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "LogisticCycles.basin_iff_phase proves for all q, η, p, z : ℝ with 0 < Function.minimalPeriod (LogisticCycles.gd q η) p that z ∈ LogisticCycles.basin q η p iff ∃ j : ℕ, Filter.Tendsto (fun n => (LogisticCycles.gd q η)^[n] z - (LogisticCycles.gd q η)^[n + j] p) Filter.atTop (nhds 0).",
+      "nonvacuous_witness": "LogisticCycles.Sanity.basin_iff_phase_nonvacuous"
+    },
+    {
+      "id": "S2",
+      "is_main": false,
+      "informal_statement": "For every reduced label there is a unique integer `r` in `{1, …, N - 1}` with `a r ≡ 1` modulo `N`.",
+      "lean_theorem": "LogisticCycles.inverse_exists_unique",
+      "lean_statement_sha256": "800481c3d25488ee95a8517cb70da886211e2c4e8b3febf5f7212a76fdfa605b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "LogisticCycles.inverse_exists_unique proves for every LogisticCycles.Red a N that there is a unique r : ℕ with 0 < r ∧ r < N ∧ a * r ≡ 1 [MOD N].",
+      "nonvacuous_witness": "LogisticCycles.Sanity.inverse_exists_unique_nonvacuous"
+    },
+    {
+      "id": "S3",
+      "is_main": false,
+      "informal_statement": "For `N ≥ 3` and a reduced label, exactly one of `a` and `N - a` is a representative.",
+      "lean_theorem": "LogisticCycles.representative_unique",
+      "lean_statement_sha256": "92a80829416b78b76bca9680b6022ad2705c61aaddb9eab80889d62dc6c5988b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "LogisticCycles.representative_unique proves for every 3 ≤ N and LogisticCycles.Red a N that exclusively one of a and N - a admits r : ℕ satisfying LogisticCycles.IsRep.",
+      "nonvacuous_witness": "LogisticCycles.Sanity.representative_unique_nonvacuous"
+    },
+    {
+      "id": "S4",
+      "is_main": false,
+      "informal_statement": "For two representatives with `θ(a) < θ(a')` there is exactly one reduced fraction `p/M` of smallest positive\ndenominator strictly between `θ(a)` and `θ(a')`, and it has `M ≥ 3` and `0 < 2 p < M`.",
+      "lean_theorem": "LogisticCycles.simplest_fraction",
+      "lean_statement_sha256": "ef9e477a13fe0e4b52ea4fa6d364fe24ddbe8efeeff704863604349e03b51748",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "LogisticCycles.simplest_fraction proves for LogisticCycles.IsRep a N r, LogisticCycles.IsRep a' N r', and r < r' that there is a unique (p, M) : ℕ × ℕ satisfying LogisticCycles.Simplest r r' N p M, and any such (p, M) satisfies 3 ≤ M, 0 < 2 * p, and 2 * p < M.",
+      "nonvacuous_witness": "LogisticCycles.Sanity.simplest_fraction_nonvacuous"
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "LogisticCycles.IsFold",
+      "kind": "division_operator",
+      "justification": "Real division in LogisticCycles.IsFold divides only by nonzero constants (50, 4, 20) and by (N : ℝ) in (a : ℝ) / N; LogisticCycles.fold_characterization supplies 3 ≤ N, so no division by zero occurs."
+    },
+    {
+      "declaration": "LogisticCycles.IsFold",
+      "kind": "junk_value_api",
+      "justification": "deriv in the slope field of LogisticCycles.IsFold differentiates (LogisticCycles.gd ((a : ℝ) / N) (N * h))^[N], which is differentiable everywhere on ℝ by LogisticCycles.hasDerivAt_iterate (in Map.lean), so deriv never falls back to its non-differentiable default."
+    },
+    {
+      "declaration": "LogisticCycles.IsFold",
+      "kind": "nat_truncating_sub",
+      "justification": "Static match on real subtraction z - LogisticCycles.turn (N * h); the natural subtraction N - r in the second field of LogisticCycles.IsFold is guarded by r < N in LogisticCycles.fold_characterization."
+    },
+    {
+      "declaration": "LogisticCycles.IsFold.mk",
+      "kind": "division_operator",
+      "justification": "Constructor of LogisticCycles.IsFold uses real division only by nonzero constants (50, 4, 20) and by (N : ℝ), which is nonzero under 3 ≤ N in LogisticCycles.fold_characterization."
+    },
+    {
+      "declaration": "LogisticCycles.IsFold.mk",
+      "kind": "junk_value_api",
+      "justification": "Constructor of LogisticCycles.IsFold takes deriv ((LogisticCycles.gd ((a : ℝ) / N) (N * h))^[N]) z = 1; every iterate of LogisticCycles.gd is differentiable on ℝ by LogisticCycles.hasDerivAt_iterate (in Map.lean)."
+    },
+    {
+      "declaration": "LogisticCycles.IsFold.mk",
+      "kind": "nat_truncating_sub",
+      "justification": "Natural subtraction N - r in the second field of LogisticCycles.IsFold.mk is guarded by r < N in LogisticCycles.fold_characterization, preventing underflow."
+    },
+    {
+      "declaration": "LogisticCycles.IsFold.rec",
+      "kind": "division_operator",
+      "justification": "Recursor of LogisticCycles.IsFold carries the same real divisions by nonzero constants and by (N : ℝ), guarded by 3 ≤ N in LogisticCycles.fold_characterization."
+    },
+    {
+      "declaration": "LogisticCycles.IsFold.rec",
+      "kind": "junk_value_api",
+      "justification": "Recursor of LogisticCycles.IsFold carries deriv of an iterate of LogisticCycles.gd, which is differentiable everywhere on ℝ by LogisticCycles.hasDerivAt_iterate (in Map.lean)."
+    },
+    {
+      "declaration": "LogisticCycles.IsFold.rec",
+      "kind": "nat_truncating_sub",
+      "justification": "Natural subtraction N - r in the recursor of LogisticCycles.IsFold is guarded by r < N in LogisticCycles.fold_characterization."
+    },
+    {
+      "declaration": "LogisticCycles.SignCount",
+      "kind": "junk_value_api",
+      "justification": "Set.ncard in LogisticCycles.SignCount counts intersections of LogisticCycles.orbit q η p with Set.Ioi 0 and Set.Iio 0; in LogisticCycles.full_measure_cycle and LogisticCycles.saddle_node_at_threshold, Function.minimalPeriod is N ≥ 2, so LogisticCycles.orbit is finite by LogisticCycles.orbit_finite (in Phase.lean) and Set.ncard never returns the infinite-set default 0."
+    },
+    {
+      "declaration": "LogisticCycles.SignCount",
+      "kind": "nat_truncating_sub",
+      "justification": "Natural subtraction N - a in LogisticCycles.SignCount is guarded by a < N from LogisticCycles.Red a N in LogisticCycles.full_measure_cycle and LogisticCycles.saddle_node_at_threshold."
+    },
+    {
+      "declaration": "LogisticCycles.band",
+      "kind": "nat_truncating_sub",
+      "justification": "Static false positive: both subtractions in LogisticCycles.band are real-number subtractions on ℝ, not truncating natural subtraction."
+    },
+    {
+      "declaration": "LogisticCycles.basin_iff_phase",
+      "kind": "nat_truncating_sub",
+      "justification": "Static false positive: (LogisticCycles.gd q η)^[n] z - (LogisticCycles.gd q η)^[n + j] p is real-number subtraction on ℝ."
+    },
+    {
+      "declaration": "LogisticCycles.coefK",
+      "kind": "nat_truncating_sub",
+      "justification": "Natural subtraction M - 1 in LogisticCycles.coefK is guarded by 3 ≤ M from LogisticCycles.simplest_fraction under LogisticCycles.IsPair, while (M : ℤ) - 2 * p is non-truncating integer subtraction."
+    },
+    {
+      "declaration": "LogisticCycles.coefL",
+      "kind": "nat_truncating_sub",
+      "justification": "Static false positive: the subtraction between the two indicator terms in LogisticCycles.coefL is non-truncating subtraction on ℤ."
+    },
+    {
+      "declaration": "LogisticCycles.complete_ordering",
+      "kind": "nat_truncating_sub",
+      "justification": "Natural subtractions M - 1 and N - LogisticCycles.low a' N in LogisticCycles.complete_ordering are guarded by 3 ≤ M (via LogisticCycles.simplest_fraction) and LogisticCycles.low a' N < N (via LogisticCycles.IsRep in LogisticCycles.IsPair); LogisticCycles.threshold a' N - LogisticCycles.threshold a N is real subtraction."
+    },
+    {
+      "declaration": "LogisticCycles.cutoff",
+      "kind": "nat_truncating_sub",
+      "justification": "Natural subtraction M - 1 in LogisticCycles.cutoff is guarded by 3 ≤ M from LogisticCycles.simplest_fraction under LogisticCycles.IsPair."
+    },
+    {
+      "declaration": "LogisticCycles.displacement",
+      "kind": "nat_truncating_sub",
+      "justification": "Static false positive: (LogisticCycles.gd q η)^[N] z - z in LogisticCycles.displacement is real-number subtraction on ℝ."
+    },
+    {
+      "declaration": "LogisticCycles.distinct_thresholds",
+      "kind": "junk_value_api",
+      "justification": "Set.ncard in LogisticCycles.distinct_thresholds counts {y : ℝ | ∃ a : ℕ, LogisticCycles.Red a N ∧ y = LogisticCycles.threshold a N}, which is a finite image of {a : ℕ | a < N}, so Set.ncard never hits its infinite-set default 0."
+    },
+    {
+      "declaration": "LogisticCycles.extreme_gap_limit",
+      "kind": "junk_value_api",
+      "justification": "Real.log N in LogisticCycles.extreme_gap_limit is evaluated under 1 < a and a < N - 1, which force N ≥ 4 > 0, so Real.log is always on its positive domain."
+    },
+    {
+      "declaration": "LogisticCycles.extreme_gap_limit",
+      "kind": "nat_truncating_sub",
+      "justification": "In LogisticCycles.extreme_gap_limit, 1 < a and a < N - 1 in ℕ cannot hold for N ≤ 3 (for N ≤ 1, N - 1 = 0 makes a < 0 false), so whenever the hypotheses hold we have N ≥ 4 and N - 1 does not underflow."
+    },
+    {
+      "declaration": "LogisticCycles.extreme_numerators",
+      "kind": "nat_truncating_sub",
+      "justification": "Natural subtraction N - 1 in LogisticCycles.extreme_numerators is guarded by the explicit hypothesis 3 ≤ N."
+    },
+    {
+      "declaration": "LogisticCycles.factorW",
+      "kind": "division_operator",
+      "justification": "Real division by h in LogisticCycles.factorW is invoked in LogisticCycles.gap_expansion and LogisticCycles.gap_limit at h = LogisticCycles.threshold a N / N, which is strictly positive by LogisticCycles.full_measure_cycle under LogisticCycles.IsPair."
+    },
+    {
+      "declaration": "LogisticCycles.factorW",
+      "kind": "nat_truncating_sub",
+      "justification": "Static false positive: 1 - LogisticCycles.tail (N * h) (LogisticCycles.turn (N * h)) / h in LogisticCycles.factorW is real-number subtraction on ℝ."
+    },
+    {
+      "declaration": "LogisticCycles.failure_below_threshold",
+      "kind": "division_operator",
+      "justification": "Real division (a : ℝ) / N in LogisticCycles.failure_below_threshold is guarded by 3 ≤ N (and LogisticCycles.Red a N), so N ≠ 0."
+    },
+    {
+      "declaration": "LogisticCycles.failure_below_threshold",
+      "kind": "nat_truncating_sub",
+      "justification": "Static false positive: LogisticCycles.threshold a N - δ in LogisticCycles.failure_below_threshold is real-number subtraction on ℝ."
+    },
+    {
+      "declaration": "LogisticCycles.fold_characterization",
+      "kind": "nat_truncating_sub",
+      "justification": "Static false positive: the subtraction in the 160 * Real.exp (-2 * h) inequality of LogisticCycles.fold_characterization is real-number subtraction on ℝ."
+    },
+    {
+      "declaration": "LogisticCycles.full_measure_cycle",
+      "kind": "division_operator",
+      "justification": "Real division (a : ℝ) / N in LogisticCycles.full_measure_cycle is guarded by 2 ≤ N from LogisticCycles.Red a N, so N ≠ 0."
+    },
+    {
+      "declaration": "LogisticCycles.gap_expansion",
+      "kind": "division_operator",
+      "justification": "Real divisions by (N : ℝ) in LogisticCycles.gap_expansion are guarded by LogisticCycles.IsPair (which implies 3 ≤ N, so N ≠ 0)."
+    },
+    {
+      "declaration": "LogisticCycles.gap_expansion",
+      "kind": "nat_truncating_sub",
+      "justification": "Static false positive: the subtractions in the inequality of LogisticCycles.gap_expansion are real-number subtractions on ℝ."
+    },
+    {
+      "declaration": "LogisticCycles.gap_limit",
+      "kind": "division_operator",
+      "justification": "Real divisions by (N : ℝ) in LogisticCycles.gap_limit are guarded by LogisticCycles.IsPair (which implies 3 ≤ N, so N ≠ 0)."
+    },
+    {
+      "declaration": "LogisticCycles.gap_limit",
+      "kind": "nat_truncating_sub",
+      "justification": "Static false positive: the subtractions in the inequality of LogisticCycles.gap_limit are real-number subtractions on ℝ."
+    },
+    {
+      "declaration": "LogisticCycles.gap_ratio",
+      "kind": "division_operator",
+      "justification": "In LogisticCycles.gap_ratio, (N : ℝ) ≠ 0 by LogisticCycles.IsPair, and the ratio denominator LogisticCycles.kappa a a' N p M * Real.exp (-2) * N * Real.exp (-(LogisticCycles.cutoff a a' N M * h)) is strictly nonzero because LogisticCycles.complete_ordering proves LogisticCycles.kappa a a' N p M ≠ 0 and Real.exp is strictly positive."
+    },
+    {
+      "declaration": "LogisticCycles.gap_ratio",
+      "kind": "nat_truncating_sub",
+      "justification": "Static false positive: the subtractions in LogisticCycles.gap_ratio are real-number subtractions on ℝ."
+    },
+    {
+      "declaration": "LogisticCycles.goodSet",
+      "kind": "division_operator",
+      "justification": "Real division (a : ℝ) / N in LogisticCycles.goodSet has nonzero denominator whenever LogisticCycles.Red a N holds (2 ≤ N), as assumed in LogisticCycles.full_measure_cycle and LogisticCycles.label_denominator_cycle_law."
+    },
+    {
+      "declaration": "LogisticCycles.innerFlag",
+      "kind": "nat_truncating_sub",
+      "justification": "Natural subtraction N - 1 in LogisticCycles.innerFlag is guarded by 3 ≤ N in LogisticCycles.fold_characterization."
+    },
+    {
+      "declaration": "LogisticCycles.label_denominator_cycle_law",
+      "kind": "division_operator",
+      "justification": "Real divisions by (N : ℝ) and by 2 * N * Real.log N in LogisticCycles.label_denominator_cycle_law are guarded by LogisticCycles.Red a N (giving N ≥ 2 and Real.log N > 0)."
+    },
+    {
+      "declaration": "LogisticCycles.label_denominator_cycle_law",
+      "kind": "junk_value_api",
+      "justification": "Real.log N in LogisticCycles.label_denominator_cycle_law is evaluated under LogisticCycles.Red a N, which gives N ≥ 2 > 0."
+    },
+    {
+      "declaration": "LogisticCycles.label_denominator_cycle_law",
+      "kind": "nat_truncating_sub",
+      "justification": "Static false positive: LogisticCycles.threshold a N - δ, the ratio minus 1, and LogisticCycles.threshold a' N - LogisticCycles.threshold a N in LogisticCycles.label_denominator_cycle_law are real-number subtractions on ℝ."
+    },
+    {
+      "declaration": "LogisticCycles.low",
+      "kind": "nat_truncating_sub",
+      "justification": "Natural subtraction N - a in LogisticCycles.low is guarded by a < N from LogisticCycles.Red a N (and LogisticCycles.IsRep) in every theorem invoking it."
+    },
+    {
+      "declaration": "LogisticCycles.lower_and_upper_side",
+      "kind": "junk_value_api",
+      "justification": "Real.log N in LogisticCycles.lower_and_upper_side is evaluated under LogisticCycles.IsLower a N (which requires 3 ≤ LogisticCycles.low a N and LogisticCycles.IsRep a N r, forcing N ≥ 6 > 0)."
+    },
+    {
+      "declaration": "LogisticCycles.lower_and_upper_side",
+      "kind": "nat_truncating_sub",
+      "justification": "Static false positive: the subtractions in the limit inequality of LogisticCycles.lower_and_upper_side are real-number subtractions on ℝ."
+    },
+    {
+      "declaration": "LogisticCycles.multiplier",
+      "kind": "junk_value_api",
+      "justification": "deriv in LogisticCycles.multiplier differentiates (LogisticCycles.gd q η)^[Function.minimalPeriod (LogisticCycles.gd q η) p], which is differentiable everywhere on ℝ by LogisticCycles.hasDerivAt_iterate (in Map.lean), so deriv is always the genuine derivative."
+    },
+    {
+      "declaration": "LogisticCycles.numerator_two",
+      "kind": "junk_value_api",
+      "justification": "Real.log N in LogisticCycles.numerator_two is evaluated under LogisticCycles.IsLower a N or LogisticCycles.IsUpper a' N, each of which forces N ≥ 6 > 0."
+    },
+    {
+      "declaration": "LogisticCycles.numerator_two",
+      "kind": "nat_truncating_sub",
+      "justification": "Natural subtraction N - 2 in LogisticCycles.numerator_two is guarded by the explicit hypothesis 5 ≤ N."
+    },
+    {
+      "declaration": "LogisticCycles.representative_unique",
+      "kind": "nat_truncating_sub",
+      "justification": "Natural subtraction N - a in LogisticCycles.representative_unique is guarded by a < N from LogisticCycles.Red a N."
+    },
+    {
+      "declaration": "LogisticCycles.saddle_node_at_threshold",
+      "kind": "division_operator",
+      "justification": "Real division (a : ℝ) / N in LogisticCycles.saddle_node_at_threshold is guarded by 3 ≤ N (and LogisticCycles.Red a N), so N ≠ 0."
+    },
+    {
+      "declaration": "LogisticCycles.saddle_node_at_threshold",
+      "kind": "junk_value_api",
+      "justification": "First and second spatial deriv and parameter deriv of LogisticCycles.displacement in LogisticCycles.saddle_node_at_threshold act on smooth iterates of LogisticCycles.gd; differentiability is proved by LogisticCycles.hasDerivAt_iterate (in Map.lean), LogisticCycles.exists_deriv_slopes, and LogisticCycles.hasDerivAt_param (in Saddle.lean)."
+    },
+    {
+      "declaration": "LogisticCycles.sig",
+      "kind": "division_operator",
+      "justification": "Real inversion (1 + Real.exp (-z))⁻¹ in LogisticCycles.sig has denominator strictly greater than 1 for all z : ℝ by LogisticCycles.one_add_exp_pos (in Map.lean), so it never divides by zero."
+    },
+    {
+      "declaration": "LogisticCycles.tail",
+      "kind": "division_operator",
+      "justification": "Real division η / (1 + Real.exp x) in LogisticCycles.tail has denominator 1 + Real.exp x > 1 for all x : ℝ, so it never divides by zero."
+    },
+    {
+      "declaration": "LogisticCycles.threshold",
+      "kind": "junk_value_api",
+      "justification": "Real sInf (LogisticCycles.goodSet a N) in LogisticCycles.threshold never hits the empty-set default 0 under LogisticCycles.Red a N because LogisticCycles.full_measure_cycle and LogisticCycles.label_denominator_cycle_law explicitly prove (LogisticCycles.goodSet a N).Nonempty and 0 < LogisticCycles.threshold a N."
+    },
+    {
+      "declaration": "LogisticCycles.threshold_reflection",
+      "kind": "nat_truncating_sub",
+      "justification": "Natural subtraction N - a in LogisticCycles.threshold_reflection is guarded by a < N from LogisticCycles.Red a N."
+    },
+    {
+      "declaration": "LogisticCycles.turn",
+      "kind": "division_operator",
+      "justification": "Real division η / 4 in LogisticCycles.turn divides by the nonzero constant 4."
+    },
+    {
+      "declaration": "LogisticCycles.two_point_threshold",
+      "kind": "division_operator",
+      "justification": "Real division 1 / 2 in LogisticCycles.two_point_threshold divides by the nonzero constant 2."
+    },
+    {
+      "declaration": "LogisticCycles.uniform_asymptotics",
+      "kind": "division_operator",
+      "justification": "Real divisions by (N : ℝ) and 2 * N * Real.log N in LogisticCycles.uniform_asymptotics are guarded by LogisticCycles.Red a N (giving N ≥ 2 and Real.log N > 0)."
+    },
+    {
+      "declaration": "LogisticCycles.uniform_asymptotics",
+      "kind": "junk_value_api",
+      "justification": "Real.log in LogisticCycles.uniform_asymptotics is evaluated on (N : ℝ) ≥ 2, on 2 > 0, and on LogisticCycles.threshold a N, which is strictly positive under LogisticCycles.Red a N by LogisticCycles.full_measure_cycle."
+    },
+    {
+      "declaration": "LogisticCycles.uniform_asymptotics",
+      "kind": "nat_truncating_sub",
+      "justification": "Static false positive: all subtractions in LogisticCycles.uniform_asymptotics are real-number subtractions on ℝ."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "LogisticCycles.kappa",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in the \"Complete ordering at each denominator\" section of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines LogisticCycles.kappa a a' N p M : ℤ as 4 * LogisticCycles.coefK a a' N p M + LogisticCycles.coefL a a' N M for arbitrary natural numbers a, a', N, p, M; the definition itself imposes no hypotheses, while LogisticCycles.complete_ordering and LogisticCycles.label_denominator_cycle_law prove it is nonzero under their hypotheses."
+    },
+    {
+      "decl": "LogisticCycles.coefL",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in the \"Complete ordering at each denominator\" section of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines LogisticCycles.coefL a a' N M : ℤ as (if LogisticCycles.cutoff a a' N M = LogisticCycles.low a N then 1 else 0) - (if LogisticCycles.cutoff a a' N M = LogisticCycles.low a' N then 1 else 0) for arbitrary a, a', N, M : ℕ, using integer subtraction between the two indicators while LogisticCycles.cutoff and LogisticCycles.low use truncated natural subtraction."
+    },
+    {
+      "decl": "LogisticCycles.low",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in the \"Complete ordering at each denominator\" section of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines LogisticCycles.low a N = min a (N - a) for arbitrary a, N : ℕ; N - a is truncated natural subtraction (yielding 0 when N ≤ a) and the definition itself assumes no relation between a and N, while LogisticCycles.IsRep and LogisticCycles.Red supply a < N."
+    },
+    {
+      "decl": "LogisticCycles.cutoff",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in the \"Complete ordering at each denominator\" section of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines LogisticCycles.cutoff a a' N M = min (M - 1) (min (LogisticCycles.low a N) (LogisticCycles.low a' N)) for arbitrary a, a', N, M : ℕ; M - 1 (and N - a, N - a' inside LogisticCycles.low) uses truncated natural subtraction and the definition itself assumes nothing about its arguments, while LogisticCycles.simplest_fraction proves 3 ≤ M under LogisticCycles.IsPair."
+    },
+    {
+      "decl": "LogisticCycles.coefK",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in the \"Complete ordering at each denominator\" section of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines LogisticCycles.coefK a a' N p M : ℤ as (M : ℤ) - 2 * p when LogisticCycles.cutoff a a' N M = M - 1 and 0 otherwise, for arbitrary a, a', N, p, M : ℕ; the guard comparison uses truncated natural subtraction M - 1 while the branch value uses integer subtraction, and the definition itself assumes nothing about its arguments, whereas LogisticCycles.complete_ordering and LogisticCycles.gap_expansion assume LogisticCycles.IsPair."
+    },
+    {
+      "decl": "LogisticCycles.Simplest",
+      "discipline": "stat-ml",
+      "canonical_reference": "Ronald L. Graham, Donald E. Knuth, and Oren Patashnik, Concrete Mathematics, Chapter 4, Section 4.5 (Stern–Brocot tree and simplest fraction in an interval); stated in the \"Complete ordering at each denominator\" section of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines LogisticCycles.Simplest r r' N p M for natural numbers r, r', N, p, M by 0 < M, Nat.Coprime p M, r * M < p * N, p * N < r' * M, and minimality of M among all p', M' : ℕ with 0 < M' and r * M' < p' * N < r' * M'; the predicate itself places no hypothesis on r, r', or N, while LogisticCycles.simplest_fraction and LogisticCycles.IsPair supply 0 < r < r' and 3 ≤ N."
+    },
+    {
+      "decl": "LogisticCycles.Locked",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in the opening definitions of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines LogisticCycles.Locked q η N as the existence of p : ℝ with Function.minimalPeriod (LogisticCycles.gd q η) p = N and LogisticCycles.Captures q η p, imposing no restriction on q, η, or N (including N = 0); LogisticCycles.full_measure_cycle and LogisticCycles.label_denominator_cycle_law assume LogisticCycles.Red a N."
+    },
+    {
+      "decl": "LogisticCycles.Captures",
+      "discipline": "stat-ml",
+      "canonical_reference": "John Milnor, On the concept of attractor, Communications in Mathematical Physics 99 (1985), pp. 177–195 (full Lebesgue measure basin), and Jakub Bielawski, Thiparat Chotibut, Fryderyk Falniowski, Michał Misiurewicz, Georgios Piliouras, Interval maps mimicking circle rotations, arXiv:2411.01495, Theorem 3.3; stated in the opening definitions of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines LogisticCycles.Captures q η p to mean that z ∈ LogisticCycles.basin q η p holds for Lebesgue-almost every z : ℝ (MeasureTheory.volume), assuming nothing about q, η, or periodicity of p."
+    },
+    {
+      "decl": "LogisticCycles.basin",
+      "discipline": "stat-ml",
+      "canonical_reference": "Welington de Melo and Sebastian van Strien, One-Dimensional Dynamics, Springer-Verlag (1993), Chapter I, Section 1 (basin of attraction of an orbit); stated in the opening definitions of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines LogisticCycles.basin q η p as the set of z : ℝ for which Metric.infDist ((LogisticCycles.gd q η)^[n] z) (LogisticCycles.orbit q η p) tends to 0 as n → ∞, with no periodicity or parameter assumption on q, η, p; LogisticCycles.basin_iff_phase assumes 0 < Function.minimalPeriod (LogisticCycles.gd q η) p."
+    },
+    {
+      "decl": "LogisticCycles.orbit",
+      "discipline": "stat-ml",
+      "canonical_reference": "Welington de Melo and Sebastian van Strien, One-Dimensional Dynamics, Springer-Verlag (1993), Chapter I, Section 1 (forward orbit of a point under iteration); stated in the opening definitions of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines LogisticCycles.orbit q η p as Set.range (fun k : ℕ => (LogisticCycles.gd q η)^[k] p) for arbitrary real q, η, p, including k = 0 and assuming no periodicity of p; theorems such as LogisticCycles.full_measure_cycle supply Function.minimalPeriod (LogisticCycles.gd ((a : ℝ) / N) η) p = N."
+    },
+    {
+      "decl": "LogisticCycles.gd",
+      "discipline": "stat-ml",
+      "canonical_reference": "Si Yi Meng, Antonio Orvieto, Daniel Yiming Cao, Christopher De Sa, Gradient Descent on Logistic Regression with Non-Separable Data and Large Step Sizes, arXiv:2406.05033, Section 3.1, and Jakub Bielawski, Thiparat Chotibut, Fryderyk Falniowski, Michał Misiurewicz, Georgios Piliouras, Interval maps mimicking circle rotations, arXiv:2411.01495 (doi:10.1016/j.cnsns.2025.108963); stated in the opening definitions of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines one step LogisticCycles.gd q η z = z + η * (q - LogisticCycles.sig z) for arbitrary real q, η, z without assuming any sign or range on q or η; theorems such as LogisticCycles.full_measure_cycle and LogisticCycles.two_point_threshold supply q = (a : ℝ) / N and bounds on η."
+    },
+    {
+      "decl": "LogisticCycles.sig",
+      "discipline": "stat-ml",
+      "canonical_reference": "Christopher M. Bishop, Pattern Recognition and Machine Learning, Springer (2006), Section 4.3.2 (logistic sigmoid function); stated in the opening definitions of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines LogisticCycles.sig z = (1 + Real.exp (-z))⁻¹ for every z : ℝ; the denominator 1 + Real.exp (-z) is strictly above 1 for all real z."
+    },
+    {
+      "decl": "LogisticCycles.threshold",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in the opening definitions of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines LogisticCycles.threshold a N as sInf (LogisticCycles.goodSet a N) in ℝ for arbitrary a, N : ℕ; Lean's real sInf returns 0 on an empty set and the definition itself does not assume nonemptiness, while LogisticCycles.full_measure_cycle and LogisticCycles.label_denominator_cycle_law prove (LogisticCycles.goodSet a N).Nonempty and 0 < LogisticCycles.threshold a N under LogisticCycles.Red a N."
+    },
+    {
+      "decl": "LogisticCycles.goodSet",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in the opening definitions of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines LogisticCycles.goodSet a N as {b : ℝ | 0 < b ∧ ∀ η : ℝ, b < η → LogisticCycles.Locked ((a : ℝ) / N) η N} for arbitrary a, N : ℕ without assuming N ≠ 0, so (a : ℝ) / N uses Lean's real division (giving 0 when N = 0); LogisticCycles.full_measure_cycle and LogisticCycles.label_denominator_cycle_law assume LogisticCycles.Red a N."
+    },
+    {
+      "decl": "LogisticCycles.Red",
+      "discipline": "stat-ml",
+      "canonical_reference": "G. H. Hardy and E. M. Wright, An Introduction to the Theory of Numbers, Chapter III, Section 3.1 (reduced fractions in (0, 1)); stated in the opening definitions of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines LogisticCycles.Red a N as the conjunction 2 ≤ N ∧ 1 ≤ a ∧ a < N ∧ Nat.Coprime a N for natural numbers a and N."
+    },
+    {
+      "decl": "LogisticCycles.SignCount",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in the Theorem section of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines LogisticCycles.SignCount q η p a N as (LogisticCycles.orbit q η p ∩ Set.Ioi 0).ncard = a ∧ (LogisticCycles.orbit q η p ∩ Set.Iio 0).ncard = N - a without hypotheses on q, η, p, a, or N; N - a is truncated natural subtraction and Set.ncard returns 0 on infinite sets, while LogisticCycles.full_measure_cycle and LogisticCycles.saddle_node_at_threshold supply LogisticCycles.Red a N (giving a < N) and Function.minimalPeriod = N (making the orbit finite)."
+    },
+    {
+      "decl": "LogisticCycles.multiplier",
+      "discipline": "stat-ml",
+      "canonical_reference": "Welington de Melo and Sebastian van Strien, One-Dimensional Dynamics, Springer-Verlag (1993), Chapter I, Section 1 (multiplier of a periodic orbit); stated in the opening definitions of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines LogisticCycles.multiplier q η p as deriv ((LogisticCycles.gd q η)^[Function.minimalPeriod (LogisticCycles.gd q η) p]) p for arbitrary real q, η, p; the definition itself does not assume p is periodic (if p is not periodic then Function.minimalPeriod is 0 and the value is deriv id p = 1) and uses Lean's total deriv, while LogisticCycles.full_measure_cycle, LogisticCycles.saddle_node_at_threshold, and LogisticCycles.failure_below_threshold assume positive minimal period and LogisticCycles.hasDerivAt_iterate proves differentiability."
+    },
+    {
+      "decl": "LogisticCycles.displacement",
+      "discipline": "stat-ml",
+      "canonical_reference": "Yuri A. Kuznetsov, Elements of Applied Bifurcation Theory, Chapter 4, Section 4.3 (fixed-point displacement map for fold bifurcations); stated in the Theorem section of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines LogisticCycles.displacement q N z η = (LogisticCycles.gd q η)^[N] z - z for arbitrary q, z, η : ℝ and N : ℕ, with no hypotheses on its arguments."
+    },
+    {
+      "decl": "LogisticCycles.innerFlag",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in the \"Exact characterization and dependence on the numerator\" section of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines LogisticCycles.innerFlag a N as 0 if a = 1 ∨ a = N - 1 and 1 otherwise, for arbitrary a, N : ℕ; N - 1 is truncated natural subtraction (so 0 - 1 = 0) and the definition itself assumes nothing on a or N, while LogisticCycles.fold_characterization assumes 3 ≤ N and LogisticCycles.Red a N."
+    },
+    {
+      "decl": "LogisticCycles.turn",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in the \"Exact characterization and dependence on the numerator\" section of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines LogisticCycles.turn η = Real.arcosh (η / 4 - 1) for every η : ℝ without assuming η ≥ 8; Real.arcosh is total on ℝ, while LogisticCycles.fold_characterization assumes 3 ≤ N and LogisticCycles.IsFold requires 6 ≤ h."
+    },
+    {
+      "decl": "LogisticCycles.tail",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in the \"Exact characterization and dependence on the numerator\" section of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines LogisticCycles.tail η x = η / (1 + Real.exp x) for arbitrary real η and x, imposing no sign constraint on η; the denominator 1 + Real.exp x is strictly above 1 for all real x."
+    },
+    {
+      "decl": "LogisticCycles.band",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in the \"Exact characterization and dependence on the numerator\" section of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines LogisticCycles.band N h = h - 2 * LogisticCycles.turn (N * h) - LogisticCycles.tail (N * h) (LogisticCycles.turn (N * h)) for arbitrary N : ℕ and h : ℝ without lower bounds on N or h; LogisticCycles.fold_characterization assumes 3 ≤ N and LogisticCycles.IsFold requires 6 ≤ h."
+    },
+    {
+      "decl": "LogisticCycles.IsFold",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in the \"Exact characterization and dependence on the numerator\" section of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Structure packaging the six fold equations for a, N, r : ℕ and h, z : ℝ: 6 ≤ h, |LogisticCycles.band N h| ≤ 1 / 50, z - LogisticCycles.turn (N * h) ∈ Set.Icc (-1 / 4) (9 / 20), -(LogisticCycles.gd ((a : ℝ) / N) (N * h))^[N - r] z - LogisticCycles.turn (N * h) ∈ Set.Icc (-1 / 4) (9 / 20), return equation, and deriv equal to 1; the structure itself does not require N ≠ 0 or r < N, so (a : ℝ) / N uses Lean's real division and N - r uses truncated natural subtraction, while LogisticCycles.fold_characterization supplies 3 ≤ N, LogisticCycles.Red a N, 0 < r, r < N, and a * r ≡ 1 [MOD N]."
+    },
+    {
+      "decl": "LogisticCycles.IsPair",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in the \"Complete ordering at each denominator\" section of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines LogisticCycles.IsPair a a' r r' N p M as LogisticCycles.IsRep a N r ∧ LogisticCycles.IsRep a' N r' ∧ r < r' ∧ LogisticCycles.Simplest r r' N p M for natural numbers a, a', r, r', N, p, M."
+    },
+    {
+      "decl": "LogisticCycles.IsRep",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in the \"Complete ordering at each denominator\" section of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines LogisticCycles.IsRep a N r as LogisticCycles.Red a N ∧ a * r ≡ 1 [MOD N] ∧ 0 < r ∧ 2 * r < N for natural numbers a, N, r."
+    },
+    {
+      "decl": "LogisticCycles.factorB",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in the \"Complete ordering at each denominator\" section of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines LogisticCycles.factorB N h = N * h * Real.exp (-LogisticCycles.turn (N * h)) for arbitrary N : ℕ and h : ℝ without assuming positivity or lower bounds on N or h; LogisticCycles.gap_expansion supplies N ≥ N₀ and h = LogisticCycles.threshold a N / N."
+    },
+    {
+      "decl": "LogisticCycles.factorA",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in the \"Complete ordering at each denominator\" section of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines LogisticCycles.factorA N h = LogisticCycles.factorB N h * Real.exp (-LogisticCycles.tail (N * h) (LogisticCycles.turn (N * h))) for arbitrary N : ℕ and h : ℝ without imposing bounds on N or h; LogisticCycles.gap_expansion supplies N ≥ N₀ and h = LogisticCycles.threshold a N / N."
+    },
+    {
+      "decl": "LogisticCycles.factorW",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in the \"Complete ordering at each denominator\" section of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines LogisticCycles.factorW N h = 1 - LogisticCycles.tail (N * h) (LogisticCycles.turn (N * h)) / h for arbitrary N : ℕ and h : ℝ; the definition itself assumes nothing about h so / h uses Lean's real division (returning 0 when h = 0), while LogisticCycles.gap_expansion and LogisticCycles.gap_limit supply h = LogisticCycles.threshold a N / N (positive by LogisticCycles.full_measure_cycle)."
+    },
+    {
+      "decl": "LogisticCycles.IsUpper",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in the \"Complete ordering at each denominator\" section of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines LogisticCycles.IsUpper a N as 3 ≤ LogisticCycles.low a N ∧ ∃ r : ℕ, LogisticCycles.IsRep a N r ∧ N < 3 * r for natural numbers a and N."
+    },
+    {
+      "decl": "LogisticCycles.IsLower",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in the \"Complete ordering at each denominator\" section of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines LogisticCycles.IsLower a N as 3 ≤ LogisticCycles.low a N ∧ ∃ r : ℕ, LogisticCycles.IsRep a N r ∧ 3 * r < N for natural numbers a and N."
+    }
+  ],
+  "shipped_source_files": 33
+}

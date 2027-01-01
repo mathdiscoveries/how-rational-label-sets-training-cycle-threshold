@@ -1,0 +1,30 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LogisticCycles.label_denominator_cycle_law",
+    "LogisticCycles.full_measure_cycle",
+    "LogisticCycles.two_point_threshold",
+    "LogisticCycles.saddle_node_at_threshold",
+    "LogisticCycles.failure_below_threshold",
+    "LogisticCycles.uniform_asymptotics",
+    "LogisticCycles.fold_characterization",
+    "LogisticCycles.extreme_numerators",
+    "LogisticCycles.extreme_gap_limit",
+    "LogisticCycles.threshold_reflection",
+    "LogisticCycles.complete_ordering",
+    "LogisticCycles.equal_thresholds_iff",
+    "LogisticCycles.distinct_thresholds",
+    "LogisticCycles.gap_expansion",
+    "LogisticCycles.gap_limit",
+    "LogisticCycles.gap_ratio",
+    "LogisticCycles.lower_and_upper_side",
+    "LogisticCycles.numerator_two",
+    "LogisticCycles.basin_iff_phase",
+    "LogisticCycles.inverse_exists_unique",
+    "LogisticCycles.representative_unique",
+    "LogisticCycles.simplest_fraction"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_nanoda": false
+}

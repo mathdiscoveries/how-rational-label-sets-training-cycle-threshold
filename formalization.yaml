@@ -1,0 +1,357 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "How a rational label sets the training cycle threshold"
+  description: "Gradient descent on one real score for one example with the cross-entropy loss is the map F(z) = z + η(q - σ(z)), where the label q is the target probability and η the step size. For a reduced label q = a/N the package determines the last threshold E(a, N). Above it one cycle of length N attracts almost every start. For N ≥ 3 the cycle is born at E(a, N) in a saddle-node, and just below no cycle of length N captures almost every start. The value is 8 for N = 2. As N → ∞, E(a, N) is asymptotic to 2N log N, uniformly in a. At a fixed N ≥ 3 the thresholds are equal only for a and N - a. A sign computed from the inverses of the numerators modulo N and from the simplest fraction between them orders all the others. Further theorems give the equations of the fold and the leading size of every gap. No cited result is assumed. Companion page: https://mathdiscoveries.org/results/how-rational-label-sets-training-cycle-threshold"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.DS", "cs.LG", "math.NT"]
+  msc2020: ["37E05", "37G15", "37E15", "68T07", "11A07"]
+
+sources:
+  - title: "How a rational label sets the training cycle threshold"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://doi.org/10.5281/zenodo.25866497"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25866497"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion paper. Lean states and proves its main theorem in full: the last threshold, the saddle-node, the uniform asymptotics, the equations of the fold, the complete order at a fixed denominator and the sizes of the gaps. No cited result is assumed. Companion page: https://mathdiscoveries.org/results/how-rational-label-sets-training-cycle-threshold."
+  - title: "Interval maps mimicking circle rotations"
+    authors:
+      - "Jakub Bielawski"
+      - "Thiparat Chotibut"
+      - "Fryderyk Falniowski"
+      - "Michał Misiurewicz"
+      - "Georgios Piliouras"
+    id: "https://arxiv.org/abs/2411.01495"
+    type: paper
+    location: "arXiv:2411.01495, Theorem 3.3"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "Theorem 3.3 with Section 4: for a label k/n in lowest terms and a sufficiently large step parameter an attracting n-cycle attracts almost every start, with k points on the third lap. So the existence of the cycle in full_measure_cycle for large step sizes is known for N ≥ 3. The parameter is not specified there. The last threshold, its growth and the order of the numerators are not treated. The Lean proof is separate. Published as doi:10.1016/j.cnsns.2025.108963. The arXiv version was read."
+  - title: "Family of chaotic maps from game theory"
+    authors:
+      - "Thiparat Chotibut"
+      - "Fryderyk Falniowski"
+      - "Michał Misiurewicz"
+      - "Georgios Piliouras"
+    id: "https://arxiv.org/abs/1807.06831"
+    type: paper
+    location: "arXiv:1807.06831, Theorem 3.9"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "Theorem 3.9 gives the value 8 for the label 1/2, which is two_point_threshold. Corollary 3.5 says that every periodic orbit has the center of mass q. The Lean proof is separate."
+  - title: "The route to chaos in routing games: When is Price of Anarchy too optimistic?"
+    authors:
+      - "Thiparat Chotibut"
+      - "Fryderyk Falniowski"
+      - "Michał Misiurewicz"
+      - "Georgios Piliouras"
+    id: "https://arxiv.org/abs/1906.02486"
+    type: paper
+    location: "arXiv:1906.02486, Theorem 3.6"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "Theorem 3.6: for the label 1/2 all starts converge to the fixed point up to 8, and an attracting periodic orbit exists above 8. For this case N = 2, two_point_threshold proves that the last threshold is 8 and that no two-cycle exists up to 8. Lean does not state the convergence of all starts up to 8. Appendix A, eq. (27) has a heuristic, without error bound, for the parameter at which both critical points lie on one p-cycle when q is near 1/p. The Lean proof is separate."
+  - title: "Bifurcations and invariant sets for a family of replicator maps from evolutionary games"
+    authors:
+      - "Sergey Kryzhevich"
+      - "Yiwei Zhang"
+      - "Magdalena Chmara"
+    id: "https://arxiv.org/abs/2412.16379"
+    type: paper
+    location: "arXiv:2412.16379, Lemma 2.1"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "Lemma 2.1 is the symmetry between the labels q and 1 - q, from which threshold_reflection follows. Section 3.1 quotes that for q = 1/2 a two-cycle attracts all points above 8 except 1/2 and its preimages. The Lean proof of the reflection is separate."
+  - title: "Implicit Bias of Deep Learning in the Large Learning Rate Phase: A Data Separability Perspective"
+    authors:
+      - "Chunrui Liu"
+      - "Wei Huang"
+      - "Richard Yi Da Xu"
+    id: "https://doi.org/10.3390/app13063961"
+    type: paper
+    location: "doi:10.3390/app13063961, Theorem 1"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "Theorem 1, part 2: logistic loss on two opposite examples converges below the step size 8 and oscillates from 8 up to a critical value. At the step size 8 itself the map converges, by arXiv:1807.06831. This is the map of the case N = 2, without a statement on almost every start. two_point_threshold proves by another argument that the last threshold is 8 and that no two-cycle exists up to 8. Lean does not state the convergence below 8."
+  - title: "Gradient Descent on Logistic Regression with Non-Separable Data and Large Step Sizes"
+    authors:
+      - "Si Yi Meng"
+      - "Antonio Orvieto"
+      - "Daniel Yiming Cao"
+      - "Christopher De Sa"
+    id: "https://arxiv.org/abs/2406.05033"
+    type: paper
+    location: "arXiv:2406.05033, Section 3.1"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "Section 3.1 has a toy data set that gives this map with the label (n - 1)/n, and computes the two-cycle for n = 2. It covers the value 8 for N = 2, which two_point_threshold proves by another argument. There is no threshold for other n."
+  - title: "Natural Invariant Measures for Chaotic Game Dynamics: Finding Order in Chaos"
+    authors:
+      - "Jakub Bielawski"
+      - "Thiparat Chotibut"
+      - "Fryderyk Falniowski"
+      - "Michał Misiurewicz"
+      - "Georgios Piliouras"
+    id: "https://arxiv.org/abs/2607.21805"
+    type: paper
+    location: "arXiv:2607.21805, Lemma 5.1"
+    relationship: background
+    author_endorsement: n/a
+    note: "Lemma 5.1 quotes the theorem of arXiv:2411.01495. The bound on the parameter stays unspecified."
+  - title: "Strange bifurcation diagrams"
+    authors:
+      - "Jakub Bielawski"
+      - "Thiparat Chotibut"
+      - "Fryderyk Falniowski"
+      - "Michał Misiurewicz"
+      - "Georgios Piliouras"
+    id: "https://arxiv.org/abs/2605.19756"
+    type: paper
+    location: "arXiv:2605.19756"
+    relationship: background
+    author_endorsement: n/a
+    note: "The same map at a fixed large parameter with the label varied, mostly numerical."
+  - title: "Bistability in a one-dimensional model of a two-predators-one-prey population dynamics system"
+    authors:
+      - "Sergey Kryzhevich"
+      - "Viktor Avrutin"
+      - "Gunnar Söderbacka"
+    id: "https://arxiv.org/abs/2108.06739"
+    type: paper
+    location: "https://arxiv.org/abs/2108.06739"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "The same map in population dynamics: a negative Schwarzian derivative, at most two attractors, and numerical fold curves for the periods 5 and 7. The written proof uses the negative Schwarzian derivative of the map and derives it by direct computation. Lean replaces this step by an argument of its own, the inequalities slopes_mul_lt and gauge_lt, on which the basin criterion behind full_measure_cycle rests."
+  - title: "Multiattractors in a several-predators-one-prey system"
+    authors:
+      - "Sergey Kryzhevich"
+      - "Gunnar Söderbacka"
+    id: "https://doi.org/10.5281/zenodo.17236371"
+    type: paper
+    location: "doi:10.5281/zenodo.17236371"
+    relationship: background
+    author_endorsement: n/a
+    note: "A review of the same map. Its Theorem 1 restates the theorem of arXiv:2411.01495."
+  - title: "Follow-the-Regularized-Leader Routes to Chaos in Routing Games"
+    authors:
+      - "Jakub Bielawski"
+      - "Thiparat Chotibut"
+      - "Fryderyk Falniowski"
+      - "Grzegorz Kosiorowski"
+      - "Michał Misiurewicz"
+      - "Georgios Piliouras"
+    id: "https://arxiv.org/abs/2102.07974"
+    type: paper
+    location: "arXiv:2102.07974, Corollary 6.3 and Theorem 7.3"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "A class of regularizers for the same game. The Shannon entropy gives this map. For the label 1/2 all starts converge to the fixed point below the parameter 8 (Corollary 6.3), and at large parameters a two-cycle attracts all but countably many starts (Theorem 7.3). two_point_threshold proves by another argument that the last threshold is 8 and that no two-cycle exists up to 8. With this value full_measure_cycle proves for N = 2 that a two-cycle attracts almost every start at every step size above 8. Lean does not state the convergence below 8. For labels other than 1/2 the paper has period three at large parameters (Theorem 7.1)."
+  - title: "Unpredictable dynamics in congestion games: memory loss can prevent chaos"
+    authors:
+      - "Jakub Bielawski"
+      - "Thiparat Chotibut"
+      - "Fryderyk Falniowski"
+      - "Michał Misiurewicz"
+      - "Georgios Piliouras"
+    id: "https://arxiv.org/abs/2201.10992"
+    type: paper
+    location: "arXiv:2201.10992, Theorem 4.7"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "The update with a discount factor σ, which is this map for σ = 0. As long as the interior fixed point is attracting, it attracts all interior starts (Theorem 4.7). For σ = 0 and the label 1/2 this is the case below the parameter 8, so no two-cycle exists there. two_point_threshold proves by another argument that the last threshold is 8 and that no two-cycle exists up to 8. Lean does not state the convergence below 8. For a label q strictly between (1 - σ)/(2 - σ) and 1/(2 - σ) and large parameters a two-cycle attracts all but countably many starts (Corollary 4.14). For σ > 0 and labels outside the closed interval the map is Li-Yorke chaotic at large parameters (Theorem 4.21)."
+  - title: "Multiplicative Weights Update with Constant Step-Size in Congestion Games: Convergence, Limit Cycles and Chaos"
+    authors:
+      - "Gerasimos Palaiopanos"
+      - "Ioannis Panageas"
+      - "Georgios Piliouras"
+    id: "https://arxiv.org/abs/1703.01138"
+    type: paper
+    location: "arXiv:1703.01138"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "Two examples of the same kind of map at fixed parameters, with proofs: a limit cycle of length two for almost all starts (Theorem 5.3) and Li-Yorke chaos (Corollary 5.6). The first example is the map with the label 1/2 at the step size 10, where full_measure_cycle proves by another argument that a two-cycle attracts almost every start. Lean does not state the chaos."
+  - title: "Gradient Descent on Logistic Regression: Do Large Step-Sizes Work with Data on the Sphere?"
+    authors:
+      - "Si Yi Meng"
+      - "Baptiste Goujaud"
+      - "Antonio Orvieto"
+      - "Christopher De Sa"
+    id: "https://arxiv.org/abs/2507.11228"
+    type: paper
+    location: "arXiv:2507.11228, Theorem 1"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "Theorem 1: in dimension one, with all examples of absolute value one and a finite minimizer, gradient descent converges from every start below the critical step size. Two opposite examples give the map of the case N = 2 with the critical step size 8, so no two-cycle exists below 8. two_point_threshold proves by another argument that the last threshold is 8 and that no two-cycle exists up to 8. Lean does not state the convergence below 8. In higher dimension the paper has stable cycles."
+  - title: "Heterogeneity, reinforcement learning, and chaos in population games"
+    authors:
+      - "Jakub Bielawski"
+      - "Thiparat Chotibut"
+      - "Fryderyk Falniowski"
+      - "Michał Misiurewicz"
+      - "Georgios Piliouras"
+    id: "https://doi.org/10.1073/pnas.2319929121"
+    type: paper
+    location: "doi:10.1073/pnas.2319929121"
+    relationship: background
+    author_endorsement: n/a
+    note: "Learning with different rates in a population game can be unstable and chaotic. Only the abstract was read."
+  - title: "Chaotic Regimes in a Dynamical System of the Type Many Predators One Prey"
+    authors:
+      - "T. Eirola"
+      - "A. V. Osipov"
+      - "G. Söderbacka"
+    id: "http://www.math.hut.fi/%7Eteirola/PS/Pedot.ps"
+    type: paper
+    location: "Helsinki University of Technology, 1996"
+    relationship: background
+    author_endorsement: n/a
+    note: "An early report on the population model with the same map. It does not treat cycles for rational labels."
+  - title: "Shift maps and statistical invariants for some dynamical systems"
+    authors:
+      - "Sergey Kryzhevich"
+      - "Yiwei Zhang"
+    id: "https://arxiv.org/abs/2603.20685"
+    type: paper
+    location: "arXiv:2603.20685"
+    relationship: background
+    author_endorsement: n/a
+    note: "The same map: equal averages of all periodic orbits, and chaos for every label other than 1/2 at large parameters. It has no statement on rational labels."
+  - title: "Gradient Descent with Large Step Sizes: Chaos and Fractal Convergence Region"
+    authors:
+      - "Shuang Liang"
+      - "Guido Montúfar"
+    id: "https://arxiv.org/abs/2509.25351"
+    type: paper
+    location: "arXiv:2509.25351"
+    relationship: background
+    author_endorsement: n/a
+    note: "Chaos of gradient descent for matrix factorization at large step sizes. The maps are polynomial."
+  - title: "From Stability to Chaos: Analyzing Gradient Descent Dynamics in Quadratic Regression"
+    authors:
+      - "Xuxing Chen"
+      - "Krishnakumar Balasubramanian"
+      - "Promit Ghosal"
+      - "Bhavya Agrawalla"
+    id: "https://arxiv.org/abs/2310.01687"
+    type: paper
+    location: "arXiv:2310.01687"
+    relationship: background
+    author_endorsement: n/a
+    note: "Periodic and chaotic phases of gradient descent for quadratic regression, through a cubic map."
+  - title: "Stable orbits and bifurcation of maps of the interval"
+    authors:
+      - "David Singer"
+    id: "https://doi.org/10.1137/0135020"
+    type: paper
+    location: "https://doi.org/10.1137/0135020"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Singer's theorem: for a map with negative Schwarzian derivative the immediate basin of every attracting cycle contains a critical point or a boundary point, and neutral cycles are attracting. As quoted in San Martín and Correa, Theorem 4.1 (arXiv:2409.00959). The original was not read. The written proof uses this method, with a proof of its own, to show that every other cycle is strictly repelling. In Lean this is CritData.repelling, a step of full_measure_cycle, and the inequalities slopes_mul_lt and gauge_lt take the place of the derivative."
+  - title: "On the Use of the Schwarzian derivative in Real One-Dimensional Dynamics"
+    authors:
+      - "Bernardo San Martín"
+      - "Felipe Correa"
+    id: "https://arxiv.org/abs/2409.00959"
+    type: paper
+    location: "https://arxiv.org/abs/2409.00959"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Theorem 4.1 states Singer's theorem. The written proof uses the method of that theorem for the step that Lean proves as CritData.repelling, a step of full_measure_cycle."
+  - title: "Absolutely continuous measures for certain maps of an interval"
+    authors:
+      - "Michał Misiurewicz"
+    id: "https://doi.org/10.1007/BF02698686"
+    type: paper
+    location: "https://doi.org/10.1007/BF02698686"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "The source of the argument that almost every start reaches the attracting cycle, for maps of an interval with negative Schwarzian derivative, as quoted in Bielawski, Chotibut, Falniowski, Misiurewicz and Piliouras, Lemma 3.2 (arXiv:2411.01495). The original was not read. The written proof treats the same measure step for this map with a density argument of its own. In Lean this is CritData.captures, the step of full_measure_cycle that gives the basin of full measure."
+  - title: "Autoreferat (summary of professional accomplishments, in Polish)"
+    authors:
+      - "Fryderyk Falniowski"
+    id: "https://nauka.uek.krakow.pl/wp-content/uploads/2025/05/Autoreferat-sig-1.pdf"
+    type: paper
+    location: "https://nauka.uek.krakow.pl/wp-content/uploads/2025/05/Autoreferat-sig-1.pdf"
+    relationship: background
+    author_endorsement: n/a
+    note: "A summary of the results for the label 1/2."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers-2024/tree/main/arxiv/2411.01495"
+    relationship: other
+    note: "A Lean 4 formalization of arXiv:2411.01495 by Google DeepMind. It proves Theorem 3.3 of that paper and its application to this map for all sufficiently large parameters. So the existence of the cycle in full_measure_cycle for large step sizes was formalized before. It has no statement on the last threshold, its growth or the order of the numerators. This package does not import it."
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "Lean 4 and Mathlib"
+      tool_setup: "Lean 4 v4.35.0 and Mathlib v4.35.0 check the proofs. Verify.lean prints the axioms of the 22 compared theorems and of the other declarations that it lists."
+      prompting_notes: "An AI system wrote the statements in Challenge.lean, the tests in Sanity.lean and the library from the written proof in sources/proof.md."
+  spend_usd: "not tracked"
+  notes: "The human author built and operated the automated workflow and oversees release decisions. AI systems found the result and wrote the written proof and the Lean formalization. Challenge.lean holds the statements with placeholders in place of proofs, for the Palomar comparator. Specific AI model names and versions are not included in this archive."
+
+fidelity:
+  divergences: "The compared theorems have the hypotheses and conclusions of the written theorem. The infimum that defines E(a, N) is taken in the real numbers, where Lean gives the empty set the infimum 0. The theorems therefore also state that the set is not empty. The comparison θ(a) < θ(a') is written r < r' for the inverses r, r', because both fractions have the denominator N. Uniform limits are written with a tolerance and a bound N₀ that depends on the tolerance alone. The branch of cycles above the threshold is a continuous function on [E, ∞)."
+
+review:
+  status: unchecked
+  reviewers: []
+
+alignment:
+  namespace: "LogisticCycles"
+  theorems:
+    - name: "label_denominator_cycle_law"
+      informal: "For every reduced a/N with N >= 2, E(a,N) is a positive real number, every step size above it is N-locked, and there are step sizes at or arbitrarily little below it that are not. E(a,N)/(2N log N) tends to 1 uniformly in a. For N >= 3 two thresholds agree only for a' = a or a' = N - a, and for two representatives with θ(a) < θ(a') the sign of E(a',N) - E(a,N) is the sign of κ, which is not 0."
+    - name: "full_measure_cycle"
+      informal: "For every reduced a/N, 0 < E(a,N) < ∞. For η > E(a,N) there is a cycle of least period N with multiplier below one in absolute value, a basin of full measure, a positive and N - a negative points, and every other periodic orbit is strictly repelling."
+    - name: "two_point_threshold"
+      informal: "E(1,2) = 8, and for 0 < η <= 8 no two-cycle exists."
+    - name: "saddle_node_at_threshold"
+      informal: "For N >= 3 the step size E = E(a,N) is N-locked with the same sign count. With P(z,η) = F^N(z) - z, P = P_z = 0 and P_zz P_η < 0 at each point of the cycle. A continuous function on [E, ∞) runs through a point of the cycle at E and through points of the attracting full-measure cycles above."
+    - name: "failure_below_threshold"
+      informal: "For N >= 3 there is δ > 0 such that for every η in (E - δ, E) each cycle of least period N is strictly repelling and η is not N-locked."
+    - name: "uniform_asymptotics"
+      informal: "Uniformly in a as N → ∞, E/N - 2 log E tends to 2 - 2 log 2 and E/(2N log N) tends to 1."
+    - name: "fold_characterization"
+      informal: "For N >= 3 exactly one pair (h,z) satisfies the equations of the fold. It has h > 6, E(a,N) = Nh, and |2w + d(t+h) - I d(t+d(t)+h)| <= 160 e^(-2h)."
+    - name: "extreme_numerators"
+      informal: "For N >= 3, E(1,N) = E(N-1,N), and this is below E(a,N) for every a with 1 < a < N - 1 coprime to N."
+    - name: "extreme_gap_limit"
+      informal: "N (log N)² (E(a,N) - E(1,N)) tends to e^(-4), uniformly over 1 < a < N - 1 coprime to N."
+    - name: "threshold_reflection"
+      informal: "E(a,N) = E(N - a,N) for every reduced a/N."
+    - name: "complete_ordering"
+      informal: "For two representatives with θ(a) < θ(a') and the simplest fraction p/M between them, κ ≠ 0 and the sign of E(a',N) - E(a,N) is the sign of κ. The thresholds decrease exactly when m(a') < min(M - 1, m(a)), and then a' = N - m(a')."
+    - name: "equal_thresholds_iff"
+      informal: "For N >= 3, E(a,N) = E(a',N) exactly when a = a' or a + a' = N."
+    - name: "distinct_thresholds"
+      informal: "For N >= 3 there are φ(N)/2 distinct thresholds."
+    - name: "gap_expansion"
+      informal: "(2W e^(Jh)/N)(E(a',N) - E(a,N)) = A(2BK + L) up to C (J+1) e^(-h) for all pairs and all large N, with one constant C, where h = E(a,N)/N."
+    - name: "gap_limit"
+      informal: "The same scaled gap minus 2 e^(-2) κ tends to 0 as N → ∞, uniformly over all pairs."
+    - name: "gap_ratio"
+      informal: "The gap divided by κ e^(-2) N e^(-Jh) tends to 1 as N → ∞, uniformly over all pairs."
+    - name: "lower_and_upper_side"
+      informal: "If m(a), m(a') >= 3 and θ(a) < 1/3 < θ(a'), then E(a,N) < E(a',N), and N³ (log N)⁴ times the gap tends to 4 e^(-6) uniformly."
+    - name: "numerator_two"
+      informal: "For odd N >= 5 the common threshold of 2 and N - 2 lies above those of the lower side and below those of the upper side. N³ (log N)⁴ times the two gaps tends to 3 e^(-6) and e^(-6), uniformly."
+    - name: "basin_iff_phase"
+      informal: "For a periodic point p, a start z is in the basin exactly when F^n(z) - F^(n+j)(p) tends to 0 for some shift j."
+    - name: "inverse_exists_unique"
+      informal: "A numerator a coprime to N has exactly one inverse r modulo N with 0 < r < N."
+    - name: "representative_unique"
+      informal: "For N >= 3 exactly one of a and N - a is a representative."
+    - name: "simplest_fraction"
+      informal: "For two representatives with θ(a) < θ(a') there is exactly one reduced fraction p/M of smallest denominator strictly between θ(a) and θ(a'), and it has M >= 3 and 0 < 2p < M."

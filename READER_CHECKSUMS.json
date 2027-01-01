@@ -1,0 +1,353 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
+  "files": [
+    {
+      "path": ".zenodo.json",
+      "source_sha256": "2ccf40abdf2a8d4a617d3b3357182453cf8976e176d286e124d6047a7f0bf324",
+      "source_lines": 56,
+      "reader_sha256": "514c3a5a60277a763225dce03a332cbb227b0adba8fe03a34b12693369f8a3cc",
+      "reader_lines": 151,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "ArithmeticOrderSharpCycleThresholdsOneLogit/First.lean",
+      "source_sha256": "b533df6998b6204f39519c52cf89d70cdf127b2510332e1d77be3b149d55a001",
+      "source_lines": 650,
+      "reader_sha256": "b533df6998b6204f39519c52cf89d70cdf127b2510332e1d77be3b149d55a001",
+      "reader_lines": 650,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "d972c61980a95b3b46cd36c34fea4e252c6c9cacd83b851da746933313d0021d",
+      "dossier_code_sha256": "ef97706536fdd02092be8371523e1c6d82ba3145c90f2858ed12bfb521e56cff",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "mod_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "mod_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          289,
+          false,
+          "decl_doc"
+        ],
+        [
+          303,
+          false,
+          "mod_doc"
+        ],
+        [
+          303,
+          false,
+          "decl_doc"
+        ],
+        [
+          365,
+          false,
+          "decl_doc"
+        ],
+        [
+          377,
+          false,
+          "decl_doc"
+        ],
+        [
+          416,
+          false,
+          "mod_doc"
+        ],
+        [
+          416,
+          false,
+          "decl_doc"
+        ],
+        [
+          432,
+          false,
+          "decl_doc"
+        ],
+        [
+          461,
+          false,
+          "decl_doc"
+        ],
+        [
+          523,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ArithmeticOrderSharpCycleThresholdsOneLogit/Phase.lean",
+      "source_sha256": "33e0a21a749cd89e5cd397586d4a387ec23044f2c37fb7a893db04bcd6d5f771",
+      "source_lines": 316,
+      "reader_sha256": "33e0a21a749cd89e5cd397586d4a387ec23044f2c37fb7a893db04bcd6d5f771",
+      "reader_lines": 316,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "82fe1b10e450e5f1664c05fd9001c616c5cdf3a3891e20e6b773d43f1d208298",
+      "dossier_code_sha256": "f975e0d195aa042905e354f502639d4e47bc5b7fb123c52967227e7184fdaf4e",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "mod_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "mod_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          220,
+          false,
+          "mod_doc"
+        ],
+        [
+          252,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ArithmeticOrderSharpCycleThresholdsOneLogit/Times.lean",
+      "source_sha256": "6551f76a5d325fcfda0fc72a6681d405a511a4426783c06b8356fc4dc2a62b3f",
+      "source_lines": 418,
+      "reader_sha256": "6551f76a5d325fcfda0fc72a6681d405a511a4426783c06b8356fc4dc2a62b3f",
+      "reader_lines": 418,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "868faa5269deaeaab64842d7729dbf18c775c9db2ff38d373d2cad188615d41f",
+      "dossier_code_sha256": "2fcfbef8a39e39821bc3e40f43cc3f44c06a8cc30e43d60d65be755a3704031c",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "mod_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          156,
+          false,
+          "decl_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          158,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          173,
+          false,
+          "decl_doc"
+        ],
+        [
+          254,
+          false,
+          "decl_doc"
+        ],
+        [
+          269,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ArithmeticOrderSharpCycleThresholdsOneLogit/fidelity-packet-record.json",
+      "source_sha256": "41a255b3be5f75ea36357353c48c0f500c56c31376afae58f6b9a2fd6b6962e4",
+      "source_lines": 376,
+      "reader_sha256": "56c5c1429f91313a89931efa4533afcb2e5a26211c8c192bd01920abee61431c",
+      "reader_lines": 371,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "ArithmeticOrderSharpCycleThresholdsOneLogit/fidelity.json",
+      "source_sha256": "861065de08294d4660da0483a0ac9368ed0d071182003d7dabb45936a41fae85",
+      "source_lines": 862,
+      "reader_sha256": "1e63f6b9534bc44798e691443b8c8f0eaef13869fb4e6a0fe7a12f02f26535b3",
+      "reader_lines": 845,
+      "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
+    },
+    {
+      "path": "ArithmeticOrderSharpCycleThresholdsOneLogit/receipt.json",
+      "source_sha256": "70655465014c9f234294acb047ca5a722ba273d133d328571fc068ba26cb8c7d",
+      "source_lines": 7228,
+      "reader_sha256": "4c361b3e228eb4f05e9a40123d80d21ac3fc05dea8bdf73649846c79958aa666",
+      "reader_lines": 6624,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "CITATION.cff",
+      "source_sha256": "5be8b9b109438a295c71de51fe5dd401f9a239d1cb3d4e4d08ed4dbad13fdffb",
+      "source_lines": 10,
+      "reader_sha256": "530698f0b9f8256551246ba5a4d8060b1e31a92fe37cedd40c18b8b02566d66c",
+      "reader_lines": 11,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "05a14dcbe0f2a92822fc64665e626930d1d97682cc8c573e1a827a70bc1b3002",
+      "source_lines": 276,
+      "reader_sha256": "fafb1b82659708bde45aca0ba5dd6309002e4de8139a02ea21f73694e0cb3979",
+      "reader_lines": 278,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "0e5858404399f6af05cc3a8ddad4b36a0662ad3ceb5df40d8c1f631d3a883d48",
+      "source_lines": 357,
+      "reader_sha256": "96bd53b45077a51d381ee13885e1c76af06f1e309e3bc6a2e239eef2cf251802",
+      "reader_lines": 357,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

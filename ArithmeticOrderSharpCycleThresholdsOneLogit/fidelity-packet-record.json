@@ -1,0 +1,371 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "738ca895fd9bfd6337998ae4db8a349348f19e9b7465209e2c134356804ea050",
+    "lake-manifest.json": "f6678e92534a58377d6e4f23071d3db5108435b417ac5f6045f9ec1b5554c686",
+    "lakefile.toml": "30d5852824e75a357817fb1cbaba283f29cedcd0711c7a1ea12c083a298647b3",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "932bed8f418fab43ab953ee3a88b54303acc9bcd030f3401f93bc6a57e8442d1",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "LogisticCycles.IsFold.mk",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "LogisticCycles.IsFold.mk",
+        "details": [
+          "deriv"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "LogisticCycles.IsFold.mk",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "LogisticCycles.IsFold.rec",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "LogisticCycles.IsFold.rec",
+        "details": [
+          "deriv"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "LogisticCycles.IsFold.rec",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "LogisticCycles.SignCount",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "LogisticCycles.SignCount",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "LogisticCycles.coefK",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "LogisticCycles.complete_ordering",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "LogisticCycles.cutoff",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "LogisticCycles.distinct_thresholds",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "LogisticCycles.extreme_gap_limit",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "LogisticCycles.extreme_gap_limit",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "LogisticCycles.extreme_numerators",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "LogisticCycles.factorW",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "LogisticCycles.failure_below_threshold",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "LogisticCycles.full_measure_cycle",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "LogisticCycles.gap_expansion",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "LogisticCycles.gap_limit",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "LogisticCycles.gap_ratio",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "LogisticCycles.goodSet",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "LogisticCycles.innerFlag",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "LogisticCycles.label_denominator_cycle_law",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "LogisticCycles.label_denominator_cycle_law",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "LogisticCycles.low",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "LogisticCycles.lower_and_upper_side",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "LogisticCycles.multiplier",
+        "details": [
+          "deriv"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "LogisticCycles.numerator_two",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "LogisticCycles.numerator_two",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "LogisticCycles.representative_unique",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "LogisticCycles.saddle_node_at_threshold",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "LogisticCycles.saddle_node_at_threshold",
+        "details": [
+          "deriv"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "LogisticCycles.sig",
+        "details": [
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "LogisticCycles.tail",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "LogisticCycles.threshold",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "LogisticCycles.threshold_reflection",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "LogisticCycles.turn",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "LogisticCycles.two_point_threshold",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "LogisticCycles.uniform_asymptotics",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "LogisticCycles.uniform_asymptotics",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      }
+    ],
+    "nonvacuity": {
+      "LogisticCycles.basin_iff_phase": "∃ (q : ℝ) (η : ℝ) (p : ℝ) (z : ℝ) (_ : 0 < Function.minimalPeriod (LogisticCycles.gd q η) p), True",
+      "LogisticCycles.complete_ordering": "∃ (a : ℕ) (a' : ℕ) (r : ℕ) (r' : ℕ) (N : ℕ) (p : ℕ) (M : ℕ) (_ : LogisticCycles.IsPair a a' r r' N p M), True",
+      "LogisticCycles.distinct_thresholds": "∃ (N : ℕ) (_ : 3 ≤ N), True",
+      "LogisticCycles.equal_thresholds_iff": "∃ (a : ℕ) (a' : ℕ) (N : ℕ) (_ : 3 ≤ N) (_ : LogisticCycles.Red a N) (_ : LogisticCycles.Red a' N), True",
+      "LogisticCycles.extreme_gap_limit": "∃ (τ : ℝ) (_ : 0 < τ), True",
+      "LogisticCycles.extreme_numerators": "∃ (N : ℕ) (_ : 3 ≤ N), True",
+      "LogisticCycles.failure_below_threshold": "∃ (a : ℕ) (N : ℕ) (_ : 3 ≤ N) (_ : LogisticCycles.Red a N), True",
+      "LogisticCycles.fold_characterization": "∃ (a : ℕ) (N : ℕ) (r : ℕ) (_ : 3 ≤ N) (_ : LogisticCycles.Red a N) (_ : 0 < r) (_ : r < N) (_ : a * r ≡ 1 [MOD N]), True",
+      "LogisticCycles.full_measure_cycle": "∃ (a : ℕ) (N : ℕ) (_ : LogisticCycles.Red a N), True",
+      "LogisticCycles.gap_expansion": "True",
+      "LogisticCycles.gap_limit": "∃ (ε : ℝ) (_ : 0 < ε), True",
+      "LogisticCycles.gap_ratio": "∃ (ε : ℝ) (_ : 0 < ε), True",
+      "LogisticCycles.inverse_exists_unique": "∃ (a : ℕ) (N : ℕ) (_ : LogisticCycles.Red a N), True",
+      "LogisticCycles.label_denominator_cycle_law": "True",
+      "LogisticCycles.lower_and_upper_side": "True",
+      "LogisticCycles.numerator_two": "True",
+      "LogisticCycles.representative_unique": "∃ (a : ℕ) (N : ℕ) (_ : 3 ≤ N) (_ : LogisticCycles.Red a N), True",
+      "LogisticCycles.saddle_node_at_threshold": "∃ (a : ℕ) (N : ℕ) (_ : 3 ≤ N) (_ : LogisticCycles.Red a N), True",
+      "LogisticCycles.simplest_fraction": "∃ (a : ℕ) (a' : ℕ) (r : ℕ) (r' : ℕ) (N : ℕ) (_ : LogisticCycles.IsRep a N r) (_ : LogisticCycles.IsRep a' N r') (_ : r < r'), True",
+      "LogisticCycles.threshold_reflection": "∃ (a : ℕ) (N : ℕ) (_ : LogisticCycles.Red a N), True",
+      "LogisticCycles.two_point_threshold": "True",
+      "LogisticCycles.uniform_asymptotics": "∃ (ε : ℝ) (_ : 0 < ε), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "LogisticCycles.basin_iff_phase": "67df64d38538614760e525b7200ca5b338e865231d7f716abf0fb57345d0587b",
+      "LogisticCycles.complete_ordering": "df4e63bfa0a92774e929eb2dfabfd5cdf6c78fff6ed75e3966032d2a75fb197f",
+      "LogisticCycles.distinct_thresholds": "37448ba765a821d78e87dc7d18f59cb3c5aac86a7634bcf397f32ccfd330bf74",
+      "LogisticCycles.equal_thresholds_iff": "01f228f98b487ae1d28200e8db51a6126098acf64a223007f6fd0867efa928f9",
+      "LogisticCycles.extreme_gap_limit": "f319b98f7e1eb10a43100fe78da70713fbf87750ed246289d2339d15c360dd0b",
+      "LogisticCycles.extreme_numerators": "b734f2631052461095f4e566ec4427aad2f2679ab034771e833c39bfe30d70ae",
+      "LogisticCycles.failure_below_threshold": "61233bd9f804ae2487f7457958f40ad8769099b9ce7a68a44431c721818bd525",
+      "LogisticCycles.fold_characterization": "10727b8babd0f0bc231b7e68ba0ca592babb9b3a305675b9bc9ebbd39a10caa2",
+      "LogisticCycles.full_measure_cycle": "b70ea4a23c9e0f42d1667cf20d5c15aaf5a0cb420ad6f51e35335e7e1ee10c45",
+      "LogisticCycles.gap_expansion": "36542ea35641181d482e90c72af538b549657d8134295cb66fa18aa26ea8f56a",
+      "LogisticCycles.gap_limit": "e08b153f4503c3f9af070b41216d5c4529857a0b8a6a670d3b614c61698420dd",
+      "LogisticCycles.gap_ratio": "50dfdbb9fbb0b90fd633cf5e8dddcef17b568662ff1578f327362575bd898df0",
+      "LogisticCycles.inverse_exists_unique": "800481c3d25488ee95a8517cb70da886211e2c4e8b3febf5f7212a76fdfa605b",
+      "LogisticCycles.label_denominator_cycle_law": "670e247d0bfbb3d299b46cafd0a6812bfdd19ce34da3216d4ab5bffcdd5dbe34",
+      "LogisticCycles.lower_and_upper_side": "f8d264303c16237fd1efef37ea381094713c3cccd47939a65fbaff7eb16e6198",
+      "LogisticCycles.numerator_two": "5bcfdd73a30a051edb3a170712ccf42d24a8cf4a2a0ffcc651045006f3aedda7",
+      "LogisticCycles.representative_unique": "92a80829416b78b76bca9680b6022ad2705c61aaddb9eab80889d62dc6c5988b",
+      "LogisticCycles.saddle_node_at_threshold": "17c7f651b73d0412787530b9182e961332384c3cbfb3a271a86830f436df6132",
+      "LogisticCycles.simplest_fraction": "ef9e477a13fe0e4b52ea4fa6d364fe24ddbe8efeeff704863604349e03b51748",
+      "LogisticCycles.threshold_reflection": "0856de364d1a6f91398774f50331eb0ce97b7f50aaf42d0aebad67c2a3ccdeac",
+      "LogisticCycles.two_point_threshold": "f75c6a514940323ba1c20c211d06e16abdcf2d144c284df2f6ae606c24708fb8",
+      "LogisticCycles.uniform_asymptotics": "8058df6680dba2db610a43d10cc695f2828dc4f63d53fd91b6da074bc21d53ba"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "ArithmeticOrderSharpCycleThresholdsOneLogit"
+}
